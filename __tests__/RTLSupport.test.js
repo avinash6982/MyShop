@@ -114,7 +114,7 @@ describe('RTL Support', () => {
   });
 
   test('should have all supported languages with proper structure', () => {
-    expect(SUPPORTED_LANGUAGES.length).toBe(4);
+    expect(SUPPORTED_LANGUAGES.length).toBe(7);
     
     SUPPORTED_LANGUAGES.forEach(lang => {
       expect(lang).toHaveProperty('code');

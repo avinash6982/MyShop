@@ -9,7 +9,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 describe('LanguageContext', () => {
   test('should have supported languages defined', () => {
     expect(SUPPORTED_LANGUAGES).toBeDefined();
-    expect(SUPPORTED_LANGUAGES.length).toBe(4);
+    expect(SUPPORTED_LANGUAGES.length).toBe(7);
     
     const languageCodes = SUPPORTED_LANGUAGES.map(lang => lang.code);
     expect(languageCodes).toContain('en');
