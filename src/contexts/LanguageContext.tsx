@@ -4,7 +4,7 @@ import { I18nManager } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isRTLLanguage, forceRTL, forceLTR } from '../utils/rtl';
 
-export type SupportedLanguage = 'en' | 'ar' | 'es' | 'fr';
+export type SupportedLanguage = 'en' | 'ar' | 'he' | 'fa' | 'ur' | 'es' | 'fr';
 
 export interface LanguageInfo {
   code: SupportedLanguage;
@@ -17,6 +17,9 @@ export interface LanguageInfo {
 export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸', isRTL: false },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', isRTL: true },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית', flag: '🇮🇱', isRTL: true },
+  { code: 'fa', name: 'Farsi', nativeName: 'فارسی', flag: '🇮🇷', isRTL: true },
+  { code: 'ur', name: 'Urdu', nativeName: 'اردو', flag: '🇵🇰', isRTL: true },
   { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸', isRTL: false },
   { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷', isRTL: false },
 ];

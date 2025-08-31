@@ -1,3 +1,4 @@
+import './src/i18n';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, StatusBar, useColorScheme, TouchableOpacity } from 'react-native';
 import Animated, {
@@ -13,7 +14,6 @@ import { store } from './src/store';
 import { LanguageProvider, useLanguage } from './src/contexts/LanguageContext';
 import { LanguageSwitch } from './src/components/LanguageSwitch';
 import { Counter } from './src/components';
-import './src/i18n';
 
 function AppContent() {
   const { t } = useTranslation();

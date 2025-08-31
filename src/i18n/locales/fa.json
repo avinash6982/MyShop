@@ -1,0 +1,58 @@
+{
+  "app": {
+    "title": "فروشگاه من",
+    "subtitle": "مقصد خرید شما",
+    "welcome": "به فروشگاه من خوش آمدید"
+  },
+  "theme": {
+    "lightMode": "☀️ حالت روشن",
+    "darkMode": "🌙 حالت تاریک",
+    "switchTo": "تغییر به {{mode}}"
+  },
+  "language": {
+    "current": "زبان",
+    "select": "انتخاب زبان",
+    "english": "English",
+    "arabic": "العربية",
+    "hebrew": "עברית",
+    "farsi": "فارسی",
+    "spanish": "Español",
+    "french": "Français",
+    "switchTo": "تغییر به {{language}}"
+  },
+  "navigation": {
+    "products": "محصولات",
+    "favorites": "مورد علاقه",
+    "details": "جزئیات",
+    "back": "بازگشت",
+    "home": "خانه"
+  },
+  "products": {
+    "title": "محصولات",
+    "loading": "در حال بارگذاری محصولات...",
+    "empty": "محصولی یافت نشد",
+    "addToFavorites": "افزودن به مورد علاقه",
+    "removeFromFavorites": "حذف از مورد علاقه",
+    "viewDetails": "مشاهده جزئیات",
+    "price": "قیمت",
+    "description": "توضیحات"
+  },
+  "favorites": {
+    "title": "مورد علاقه",
+    "empty": "هنوز محصولی در مورد علاقه وجود ندارد",
+    "added": "به مورد علاقه اضافه شد",
+    "removed": "از مورد علاقه حذف شد"
+  },
+  "accessibility": {
+    "themeToggle": "تغییر حالت ظاهر",
+    "languageToggle": "تغییر زبان",
+    "productCard": "کارت محصول",
+    "favoriteButton": "تغییر مورد علاقه"
+  },
+  "errors": {
+    "general": "خطایی رخ داد",
+    "network": "خطای شبکه",
+    "loading": "خطا در بارگذاری",
+    "retry": "تلاش مجدد"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "app": {
+    "title": "החנות שלי",
+    "subtitle": "יעד הקניות שלך",
+    "welcome": "ברוכים הבאים לחנות שלי"
+  },
+  "theme": {
+    "lightMode": "☀️ מצב בהיר",
+    "darkMode": "🌙 מצב כהה",
+    "switchTo": "החלף ל{{mode}}"
+  },
+  "language": {
+    "current": "שפה",
+    "select": "בחר שפה",
+    "english": "English",
+    "arabic": "العربية",
+    "hebrew": "עברית",
+    "spanish": "Español",
+    "french": "Français",
+    "switchTo": "החלף ל{{language}}"
+  },
+  "navigation": {
+    "products": "מוצרים",
+    "favorites": "מועדפים",
+    "details": "פרטים",
+    "back": "חזור",
+    "home": "בית"
+  },
+  "products": {
+    "title": "מוצרים",
+    "loading": "טוען מוצרים...",
+    "empty": "לא נמצאו מוצרים",
+    "addToFavorites": "הוסף למועדפים",
+    "removeFromFavorites": "הסר מהמועדפים",
+    "viewDetails": "צפה בפרטים",
+    "price": "מחיר",
+    "description": "תיאור"
+  },
+  "favorites": {
+    "title": "מועדפים",
+    "empty": "אין עדיין מוצרים מועדפים",
+    "added": "נוסף למועדפים",
+    "removed": "הוסר מהמועדפים"
+  },
+  "accessibility": {
+    "themeToggle": "החלף מצב עיצוב",
+    "languageToggle": "שנה שפה",
+    "productCard": "כרטיס מוצר",
+    "favoriteButton": "החלף מועדפים"
+  },
+  "errors": {
+    "general": "אירעה שגיאה",
+    "network": "שגיאת רשת",
+    "loading": "שגיאה בטעינה",
+    "retry": "נסה שוב"
+  }
+}
