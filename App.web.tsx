@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Provider } from 'react-redux';
 import { store } from './src/store';
 import { LanguageProvider, useLanguage } from './src/contexts/LanguageContext';
+import { ThemeProvider } from './src/contexts/ThemeContext';
 import { LanguageSwitch } from './src/components/LanguageSwitch.web';
 import { Counter } from './src/components/Counter.web';
+import { ListScreen } from './src/screens/ListScreen';
 import './src/i18n';
 
 // Web-compatible theme animation mock
@@ -150,7 +152,9 @@ function App() {
   return (
     <Provider store={store}>
       <LanguageProvider>
-        <AppContent />
+        <ThemeProvider>
+          <ListScreen />
+        </ThemeProvider>
       </LanguageProvider>
     </Provider>
   );
