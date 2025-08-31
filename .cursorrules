@@ -1,0 +1,28 @@
+# MyShop Cursor Rules
+
+This project follows structured rules defined in `.cursor/rules/`. Key principles:
+
+## Core Development Principles
+- **Always write test cases** for every new feature and component
+- **Always consider dark/light mode** in all UI implementations
+- **Always maintain web compatibility** alongside native functionality
+- **Never use --legacy-peer-deps** - use standard npm install practices
+
+## Rule Structure Reference
+- `dependency-management.mdc` - Package installation and version management
+- `theme-management.mdc` - Dark/light mode and animation requirements
+- `web-compatibility.mdc` - Cross-platform web development guidelines
+- `testing-workflow.mdc` - Comprehensive testing requirements
+- `code-style.mdc` - TypeScript and component standards
+- `documentation-organization.mdc` - Documentation structure and organization
+- `responsive-accessibility.mdc` - Accessibility and responsive design
+- `ui-ux-guidelines.mdc` - User experience and design patterns
+
+## Quick Reminders
+- Test both themes for every UI change
+- Write tests before implementing features (TDD)
+- Ensure web version works for all native features
+- Place all documentation in `docs/` directory with proper structure
+- Use TypeScript for all files
+- Maintain 70%+ test coverage
+- Follow React Native best practices
