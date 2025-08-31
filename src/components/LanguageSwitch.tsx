@@ -18,7 +18,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { useLanguage, type LanguageInfo, type SupportedLanguage } from '../contexts/LanguageContext';
-import { rtlStyle } from '../utils/rtl.web';
+import { rtlStyle } from '../utils/rtl';
 
 interface LanguageSwitchProps {
   isDarkMode: boolean;
