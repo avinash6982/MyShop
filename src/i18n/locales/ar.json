@@ -1,0 +1,56 @@
+{
+  "app": {
+    "title": "ماي شوب",
+    "subtitle": "وجهتك للتسوق",
+    "welcome": "مرحباً بك في ماي شوب"
+  },
+  "theme": {
+    "lightMode": "☀️ الوضع الفاتح",
+    "darkMode": "🌙 الوضع الداكن",
+    "switchTo": "التبديل إلى وضع {{mode}}"
+  },
+  "language": {
+    "current": "اللغة",
+    "select": "اختر اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "spanish": "Español",
+    "french": "Français",
+    "switchTo": "التبديل إلى {{language}}"
+  },
+  "navigation": {
+    "products": "المنتجات",
+    "favorites": "المفضلة",
+    "details": "التفاصيل",
+    "back": "رجوع",
+    "home": "الرئيسية"
+  },
+  "products": {
+    "title": "المنتجات",
+    "loading": "جاري تحميل المنتجات...",
+    "empty": "لم يتم العثور على منتجات",
+    "addToFavorites": "إضافة إلى المفضلة",
+    "removeFromFavorites": "إزالة من المفضلة",
+    "viewDetails": "عرض التفاصيل",
+    "price": "السعر",
+    "description": "الوصف"
+  },
+  "favorites": {
+    "title": "المفضلة",
+    "empty": "لا توجد منتجات مفضلة بعد",
+    "added": "تمت الإضافة إلى المفضلة",
+    "removed": "تمت الإزالة من المفضلة"
+  },
+  "accessibility": {
+    "themeToggle": "تبديل وضع المظهر",
+    "languageToggle": "تغيير اللغة",
+    "productCard": "بطاقة المنتج",
+    "favoriteButton": "تبديل المفضلة"
+  },
+  "errors": {
+    "general": "حدث خطأ ما",
+    "network": "خطأ في الشبكة",
+    "loading": "فشل في التحميل",
+    "retry": "إعادة المحاولة"
+  }
+}

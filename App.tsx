@@ -1,66 +1,40 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, StatusBar, useColorScheme, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, StatusBar, useColorScheme, TouchableOpacity } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
-  withSpring,
   interpolateColor,
-  runOnJS,
   Easing,
 } from 'react-native-reanimated';
+import { useTranslation } from 'react-i18next';
+import { Provider } from 'react-redux';
+import { store } from './src/store';
+import { LanguageProvider, useLanguage } from './src/contexts/LanguageContext';
+import { LanguageSwitch } from './src/components/LanguageSwitch';
+import { Counter } from './src/components';
+import './src/i18n';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
-
-function App() {
+function AppContent() {
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const deviceColorScheme = useColorScheme();
   const [isDarkMode, setIsDarkMode] = useState(deviceColorScheme === 'dark');
   
-  // Animation values
+  // Animation value for smooth theme transition
   const themeAnimation = useSharedValue(isDarkMode ? 1 : 0);
-  const rippleScale = useSharedValue(0);
-  const iconRotation = useSharedValue(0);
-  const scaleAnimation = useSharedValue(1);
 
   const toggleTheme = () => {
     const newTheme = !isDarkMode;
     
-    // Start ripple animation
-    rippleScale.value = withTiming(1, {
-      duration: 600,
-      easing: Easing.bezier(0.4, 0, 0.2, 1),
-    }, () => {
-      // Reset ripple animation after completion
-      rippleScale.value = 0;
-    });
-
-    // Icon rotation animation
-    iconRotation.value = withSpring(iconRotation.value + 360, {
-      damping: 15,
-      stiffness: 150,
-    });
-
-    // Scale animation for button
-    scaleAnimation.value = withSpring(0.95, {
-      damping: 10,
-      stiffness: 200,
-    }, () => {
-      scaleAnimation.value = withSpring(1, {
-        damping: 10,
-        stiffness: 200,
-      });
-    });
-
-    // Theme transition - change theme halfway through ripple animation
+    // Simple, reliable fade transition
     themeAnimation.value = withTiming(newTheme ? 1 : 0, {
-      duration: 600,
-      easing: Easing.bezier(0.4, 0, 0.2, 1),
+      duration: 300,
+      easing: Easing.out(Easing.cubic),
     });
     
-    // Update theme state halfway through animation
-    setTimeout(() => {
-      setIsDarkMode(newTheme);
-    }, 300);
+    // Update theme state immediately for responsive feel
+    setIsDarkMode(newTheme);
   };
 
   // Animated styles
@@ -107,7 +81,7 @@ function App() {
       ['#f0f0f0', '#333333']
     );
     
-    const shadowOpacity = interpolateColor(
+    const shadowColor = interpolateColor(
       themeAnimation.value,
       [0, 1],
       ['rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)']
@@ -115,8 +89,7 @@ function App() {
     
     return {
       backgroundColor,
-      shadowColor: shadowOpacity,
-      transform: [{ scale: scaleAnimation.value }],
+      shadowColor,
     };
   });
 
@@ -129,21 +102,6 @@ function App() {
     
     return {
       color,
-      transform: [{ rotateZ: `${iconRotation.value}deg` }],
-    };
-  });
-
-  const animatedRippleStyle = useAnimatedStyle(() => {
-    const scale = rippleScale.value * 4; // Scale to cover entire screen
-    const backgroundColor = interpolateColor(
-      themeAnimation.value,
-      [0, 1],
-      ['#1a1a1a', '#ffffff'] // New theme color
-    );
-    
-    return {
-      transform: [{ scale }],
-      backgroundColor,
     };
   });
 
@@ -160,15 +118,23 @@ function App() {
         translucent
       />
       
-      {/* Animated ripple overlay for transition effect */}
-      <Animated.View style={[styles.rippleOverlay, animatedRippleStyle]} />
-      
-      <View style={styles.titleContainer}>
-        <Animated.Text style={[styles.appTitle, animatedTextStyle]}>
-          MyShop
+      <View style={[
+        styles.titleContainer,
+        { writingDirection: isRTL ? 'rtl' : 'ltr' } as any
+      ]}>
+        <Animated.Text style={[
+          styles.appTitle, 
+          animatedTextStyle,
+          { textAlign: 'center' }
+        ]}>
+          {t('app.title')}
         </Animated.Text>
-        <Animated.Text style={[styles.subtitle, animatedSubtitleStyle]}>
-          Your Shopping Destination
+        <Animated.Text style={[
+          styles.subtitle, 
+          animatedSubtitleStyle,
+          { textAlign: 'center' }
+        ]}>
+          {t('app.subtitle')}
         </Animated.Text>
       </View>
 
@@ -176,16 +142,26 @@ function App() {
         style={styles.themeToggleContainer}
         onPress={toggleTheme}
         accessible={true}
-        accessibilityLabel={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+        accessibilityLabel={t('accessibility.themeToggle')}
         accessibilityRole="button"
         testID="theme-toggle-button"
       >
         <Animated.View style={[styles.themeToggle, animatedButtonStyle]}>
           <Animated.Text style={[styles.themeToggleText, animatedButtonTextStyle]}>
-            {isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+            {isDarkMode ? t('theme.lightMode') : t('theme.darkMode')}
           </Animated.Text>
         </Animated.View>
       </TouchableOpacity>
+
+      <LanguageSwitch 
+        isDarkMode={isDarkMode} 
+        themeAnimation={themeAnimation} 
+      />
+      
+      <Counter 
+        isDarkMode={isDarkMode} 
+        themeAnimation={themeAnimation} 
+      />
     </Animated.View>
   );
 }
@@ -234,16 +210,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textAlign: 'center',
   },
-  rippleOverlay: {
-    position: 'absolute',
-    width: Math.max(screenWidth, screenHeight) * 0.8,
-    height: Math.max(screenWidth, screenHeight) * 0.8,
-    borderRadius: Math.max(screenWidth, screenHeight) * 0.4,
-    top: screenHeight / 2 - (Math.max(screenWidth, screenHeight) * 0.4),
-    left: screenWidth / 2 - (Math.max(screenWidth, screenHeight) * 0.4),
-    zIndex: 1000,
-    pointerEvents: 'none',
-  },
 });
+
+function App() {
+  return (
+    <Provider store={store}>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </Provider>
+  );
+}
 
 export default App;

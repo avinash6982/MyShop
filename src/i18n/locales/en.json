@@ -1,0 +1,56 @@
+{
+  "app": {
+    "title": "MyShop",
+    "subtitle": "Your Shopping Destination",
+    "welcome": "Welcome to MyShop"
+  },
+  "theme": {
+    "lightMode": "☀️ Light Mode",
+    "darkMode": "🌙 Dark Mode",
+    "switchTo": "Switch to {{mode}} mode"
+  },
+  "language": {
+    "current": "Language",
+    "select": "Select Language",
+    "english": "English",
+    "arabic": "العربية",
+    "spanish": "Español",
+    "french": "Français",
+    "switchTo": "Switch to {{language}}"
+  },
+  "navigation": {
+    "products": "Products",
+    "favorites": "Favorites",
+    "details": "Details",
+    "back": "Back",
+    "home": "Home"
+  },
+  "products": {
+    "title": "Products",
+    "loading": "Loading products...",
+    "empty": "No products found",
+    "addToFavorites": "Add to Favorites",
+    "removeFromFavorites": "Remove from Favorites",
+    "viewDetails": "View Details",
+    "price": "Price",
+    "description": "Description"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "empty": "No favorite products yet",
+    "added": "Added to favorites",
+    "removed": "Removed from favorites"
+  },
+  "accessibility": {
+    "themeToggle": "Toggle theme mode",
+    "languageToggle": "Change language",
+    "productCard": "Product card",
+    "favoriteButton": "Toggle favorite"
+  },
+  "errors": {
+    "general": "Something went wrong",
+    "network": "Network error",
+    "loading": "Failed to load",
+    "retry": "Retry"
+  }
+}

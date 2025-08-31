@@ -1,6 +1,14 @@
 module.exports = {
   preset: 'react-native',
-  testMatch: ['**/__tests__/**/Simple*.test.js', '**/__tests__/**/Theme*.test.js'],
+  testMatch: [
+    '**/__tests__/**/Simple*.test.js', 
+    '**/__tests__/**/Theme*.test.js',
+    '**/__tests__/**/i18n*.test.js',
+    '**/__tests__/**/Language*.test.js',
+    '**/__tests__/**/RTL*.test.js',
+    '**/__tests__/**/Arabic*.test.js',
+    '**/__tests__/**/Counter*.test.js'
+  ],
   collectCoverageFrom: [
     'App.tsx',
     '**/*.{ts,tsx,js}',

@@ -73,8 +73,6 @@
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-            position: relative;
-            overflow: hidden;
         }
 
         .light-theme .theme-toggle {
@@ -90,43 +88,12 @@
         }
 
         .theme-toggle:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
         }
 
         .theme-toggle:active {
-            transform: scale(0.95);
-        }
-
-        .theme-toggle .icon {
-            display: inline-block;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .theme-toggle.animating .icon {
-            animation: rotateIcon 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @keyframes rotateIcon {
-            from {
-                transform: rotate(0deg);
-            }
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .ripple-overlay {
-            position: fixed;
-            border-radius: 50%;
-            transform: scale(0);
-            pointer-events: none;
-            z-index: 1000;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .ripple-overlay.animating {
-            transform: scale(1);
+            transform: translateY(0);
         }
 
 
@@ -144,8 +111,6 @@
     </style>
 </head>
 <body class="light-theme">
-    <div class="ripple-overlay"></div>
-
     <div class="container">
         <h1 class="title">MyShop</h1>
         <p class="subtitle">Your Shopping Destination</p>
@@ -162,68 +127,20 @@
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');
         const themeText = document.getElementById('themeText');
-        const rippleOverlay = document.querySelector('.ripple-overlay');
-
-        function createRippleEffect() {
-            // Get button position and size
-            const rect = themeToggle.getBoundingClientRect();
-            const buttonCenterX = rect.left + rect.width / 2;
-            const buttonCenterY = rect.top + rect.height / 2;
-            
-            // Calculate the distance from button to farthest corner
-            const maxDistance = Math.max(
-                Math.sqrt(buttonCenterX ** 2 + buttonCenterY ** 2),
-                Math.sqrt((window.innerWidth - buttonCenterX) ** 2 + buttonCenterY ** 2),
-                Math.sqrt(buttonCenterX ** 2 + (window.innerHeight - buttonCenterY) ** 2),
-                Math.sqrt((window.innerWidth - buttonCenterX) ** 2 + (window.innerHeight - buttonCenterY) ** 2)
-            );
-            
-            // Set ripple size and position
-            const rippleSize = maxDistance * 2.2;
-            rippleOverlay.style.width = rippleSize + 'px';
-            rippleOverlay.style.height = rippleSize + 'px';
-            rippleOverlay.style.left = (buttonCenterX - rippleSize / 2) + 'px';
-            rippleOverlay.style.top = (buttonCenterY - rippleSize / 2) + 'px';
-            
-            // Trigger animation
-            rippleOverlay.classList.add('animating');
-        }
 
         function toggleTheme() {
             isDarkMode = !isDarkMode;
             
-            // Set ripple color to the NEW theme color
+            // Simple, immediate theme switch with smooth CSS transitions
             if (isDarkMode) {
-                rippleOverlay.style.background = '#1a1a1a'; // Dark theme color
+                body.className = 'dark-theme';
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
             } else {
-                rippleOverlay.style.background = '#ffffff'; // Light theme color
+                body.className = 'light-theme';
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
             }
-            
-            // Add animation class to button
-            themeToggle.classList.add('animating');
-            
-            // Create ripple effect from button
-            createRippleEffect();
-            
-            // Update theme content during animation (halfway through)
-            setTimeout(() => {
-                if (isDarkMode) {
-                    body.className = 'dark-theme';
-                    themeIcon.textContent = '☀️';
-                    themeText.textContent = 'Light Mode';
-                } else {
-                    body.className = 'light-theme';
-                    themeIcon.textContent = '🌙';
-                    themeText.textContent = 'Dark Mode';
-                }
-            }, 300); // Halfway through the 600ms animation
-            
-            // Clean up after animation completes
-            setTimeout(() => {
-                themeToggle.classList.remove('animating');
-                rippleOverlay.classList.remove('animating');
-                rippleOverlay.style.transform = 'scale(0)'; // Reset for next animation
-            }, 600);
         }
 
         // Add event listener

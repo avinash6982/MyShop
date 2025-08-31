@@ -1,0 +1,56 @@
+{
+  "app": {
+    "title": "MyShop",
+    "subtitle": "Votre Destination Shopping",
+    "welcome": "Bienvenue chez MyShop"
+  },
+  "theme": {
+    "lightMode": "☀️ Mode Clair",
+    "darkMode": "🌙 Mode Sombre",
+    "switchTo": "Basculer vers le mode {{mode}}"
+  },
+  "language": {
+    "current": "Langue",
+    "select": "Sélectionner la Langue",
+    "english": "English",
+    "arabic": "العربية",
+    "spanish": "Español",
+    "french": "Français",
+    "switchTo": "Basculer vers {{language}}"
+  },
+  "navigation": {
+    "products": "Produits",
+    "favorites": "Favoris",
+    "details": "Détails",
+    "back": "Retour",
+    "home": "Accueil"
+  },
+  "products": {
+    "title": "Produits",
+    "loading": "Chargement des produits...",
+    "empty": "Aucun produit trouvé",
+    "addToFavorites": "Ajouter aux Favoris",
+    "removeFromFavorites": "Retirer des Favoris",
+    "viewDetails": "Voir les Détails",
+    "price": "Prix",
+    "description": "Description"
+  },
+  "favorites": {
+    "title": "Favoris",
+    "empty": "Aucun produit favori pour l'instant",
+    "added": "Ajouté aux favoris",
+    "removed": "Retiré des favoris"
+  },
+  "accessibility": {
+    "themeToggle": "Basculer le mode de thème",
+    "languageToggle": "Changer de langue",
+    "productCard": "Carte produit",
+    "favoriteButton": "Basculer favori"
+  },
+  "errors": {
+    "general": "Quelque chose s'est mal passé",
+    "network": "Erreur réseau",
+    "loading": "Échec du chargement",
+    "retry": "Réessayer"
+  }
+}
