@@ -7,6 +7,7 @@ import {
   Dimensions,
   Text,
 } from 'react-native';
+import { MagnifyingGlassIcon } from 'react-native-heroicons/outline';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { colors, spacing, borderRadius, shadows, typography } from '../styles';
@@ -84,71 +85,64 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <View style={styles.wrapper}>
-      {/* Search Icon */}
-      <View style={[
-        styles.searchIcon,
-        rtlStyle.marginHorizontal(0, spacing.sm)
-      ]}>
-        <SimpleIcon 
-          name="search"
-          size={20} 
-          color={isFocused ? themeColors.primary : themeColors.textSecondary} 
+      <View style={containerStyle}>
+        {/* Search Input */}
+        <TextInput
+          style={inputStyle}
+          value={searchQuery}
+          onChangeText={handleSearchChange}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          placeholder=""
+          placeholderTextColor={placeholderTextColor}
+          returnKeyType="search"
+          autoCapitalize="none"
+          autoCorrect={false}
+          accessible={true}
+          accessibilityLabel="Search products"
+          accessibilityRole="search"
+          testID="search-input"
         />
-      </View>
 
-      {/* Search Input */}
-      <TextInput
-        style={inputStyle}
-        value={searchQuery}
-        onChangeText={handleSearchChange}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        placeholder={placeholder}
-        placeholderTextColor={placeholderTextColor}
-        returnKeyType="search"
-        autoCapitalize="none"
-        autoCorrect={false}
-        accessible={true}
-        accessibilityLabel="Search products"
-        accessibilityRole="search"
-        testID="search-input"
-      />
+        {/* Clear Button */}
+        {searchQuery.length > 0 && (
+          <TouchableOpacity
+            style={[
+              styles.clearButton,
+              rtlStyle.marginHorizontal(spacing.sm, 0)
+            ]}
+            onPress={handleClear}
+            accessible={true}
+            accessibilityLabel="Clear search"
+            accessibilityRole="button"
+            testID="search-clear-button"
+          >
+            <SimpleIcon 
+              name="close"
+              size={18} 
+              color={themeColors.textSecondary} 
+            />
+          </TouchableOpacity>
+        )}
 
-      {/* Clear Button */}
-      {searchQuery.length > 0 && (
+        {/* Integrated Search Button */}
         <TouchableOpacity
           style={[
-            styles.clearButton,
-            rtlStyle.marginHorizontal(spacing.sm, 0)
+            styles.searchButton,
+            { backgroundColor: themeColors.primary }
           ]}
-          onPress={handleClear}
+          onPress={() => onSearch(searchQuery)}
           accessible={true}
-          accessibilityLabel="Clear search"
+          accessibilityLabel="Search"
           accessibilityRole="button"
-          testID="search-clear-button"
+          testID="search-button"
         >
-          <SimpleIcon 
-            name="close"
+          <MagnifyingGlassIcon 
             size={18} 
-            color={themeColors.textSecondary} 
+            color="#FFFFFF" 
           />
         </TouchableOpacity>
-      )}
-
-      {/* Search Button */}
-      <TouchableOpacity
-        style={[
-          styles.searchButton,
-          { backgroundColor: themeColors.primary }
-        ]}
-        onPress={() => onSearch(searchQuery)}
-        accessible={true}
-        accessibilityLabel="Search"
-        accessibilityRole="button"
-        testID="search-button"
-      >
-        <Text style={styles.searchButtonText}>Search</Text>
-      </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -167,11 +161,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     elevation: 2,
     minHeight: isMobile ? 52 : 56,
-  },
-  searchIcon: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 24,
   },
   input: {
     flex: 1,
@@ -192,14 +181,11 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
   },
   searchButton: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    width: 40,
+    height: 40,
     borderRadius: borderRadius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
     elevation: 2,
-  },
-  searchButtonText: {
-    color: '#FFFFFF',
-    fontSize: typography.button.fontSize,
-    fontWeight: '600',
   },
 });

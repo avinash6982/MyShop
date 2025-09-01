@@ -3,23 +3,20 @@ import {
   View,
   StyleSheet,
   SafeAreaView,
-  StatusBar,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useProducts } from '../hooks/useProducts';
 import { useFavorites } from '../hooks/useFavorites';
-import { Product } from '../types';
-import { colors, spacing, typography, shadows } from '../styles';
-import { ProductCard } from '../components/ProductCard';
+import { Product } from '../types'; 
 import { SearchBar } from '../components/SearchBar';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
-import { AppHeader } from '../components/AppHeader';
+import { CustomAppBar } from '../components/CustomAppBar';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { ProductGrid } from '../components/ProductGrid';
-import { FloatingActionButton } from '../components/FloatingActionButton';
+import { i18n } from '../i18n';
 
 export const ListScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -91,11 +88,6 @@ export const ListScreen: React.FC = () => {
     console.log('Notifications pressed');
   }, []);
 
-  // Handle floating action button press
-  const handleFABPress = useCallback(() => {
-    navigation.navigate('Favorites');
-  }, [navigation]);
-
   // Render empty state
   const renderEmptyState = useCallback(() => {
     if (loading) return null;
@@ -146,10 +138,6 @@ export const ListScreen: React.FC = () => {
         styles.container,
         { backgroundColor: themeColors.background }
       ]}>
-        <StatusBar 
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-          backgroundColor={themeColors.surface}
-        />
         <LoadingSpinner text="Loading products..." />
       </SafeAreaView>
     );
@@ -159,21 +147,13 @@ export const ListScreen: React.FC = () => {
     <SafeAreaView style={[
       styles.container,
       { backgroundColor: themeColors.background }
-    ]}>
-      <StatusBar 
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={themeColors.surface}
-      />
-      
-      {/* Custom Header */}
-      <AppHeader
-        title="MyShop"
-        subtitle="Discover amazing products"
-        showFavoritesBadge={true}
+    ]}> 
+      {/* Custom App Bar */}
+      <CustomAppBar
+        screenName="Products"
         favoritesCount={favorites.length}
         onFavoritesPress={handleFavoritesPress}
         onNotificationPress={handleNotificationsPress}
-        showNotifications={true}
       />
 
       {/* Search Bar */}
@@ -199,16 +179,6 @@ export const ListScreen: React.FC = () => {
         refreshing={loading}
         ListEmptyComponent={renderEmptyState}
         testID="products-grid"
-      />
-
-      {/* Floating Action Button */}
-      <FloatingActionButton
-        icon="heart"
-        onPress={handleFABPress}
-        label="Favorites"
-        size="medium"
-        position="bottom-right"
-        color={themeColors.primary}
       />
     </SafeAreaView>
   );

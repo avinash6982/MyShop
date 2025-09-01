@@ -1,32 +1,32 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { 
+  ShoppingBagIcon, 
+  HeartIcon, 
+  BellIcon, 
+  SparklesIcon 
+} from 'react-native-heroicons/outline';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, shadows } from '../styles';
 import { rtlStyle } from '../utils/rtl';
-import { ThemeToggle } from './ThemeToggle';
-import { SimpleIcon } from './SimpleIcons';
 
 interface AppHeaderProps {
   title?: string;
-  subtitle?: string;
   showFavoritesBadge?: boolean;
   favoritesCount?: number;
   onFavoritesPress?: () => void;
   onNotificationPress?: () => void;
   showNotifications?: boolean;
-  showThemeToggle?: boolean;
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   title = 'MyShop',
-  subtitle = 'Discover amazing products',
   showFavoritesBadge = true,
   favoritesCount = 0,
   onFavoritesPress,
   onNotificationPress,
   showNotifications = true,
-  showThemeToggle = true,
 }) => {
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
@@ -47,8 +47,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             styles.logoContainer,
             { backgroundColor: themeColors.primary + '20' }
           ]}>
-            <SimpleIcon 
-              name="shoppingBag"
+            <ShoppingBagIcon 
               size={28} 
               color={themeColors.primary} 
             />
@@ -63,12 +62,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             ]}>
               {title}
             </Text>
-            <Text style={[
-              styles.headerSubtitle,
-              { color: themeColors.textSecondary }
-            ]}>
-              {subtitle}
-            </Text>
           </View>
         </View>
         
@@ -82,8 +75,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               accessibilityRole="button"
               testID="favorites-button"
             >
-              <SimpleIcon 
-                name="heart"
+              <HeartIcon 
                 size={24} 
                 color={themeColors.textSecondary} 
               />
@@ -109,24 +101,18 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               accessibilityRole="button"
               testID="notifications-button"
             >
-              <SimpleIcon 
-                name="bell"
+              <BellIcon 
                 size={24} 
                 color={themeColors.textSecondary} 
               />
             </TouchableOpacity>
           )}
           
-          {showThemeToggle && (
-            <ThemeToggle size="small" />
-          )}
-          
           <View style={[
             styles.sparkleContainer,
             { backgroundColor: themeColors.secondary + '20' }
           ]}>
-            <SimpleIcon 
-              name="sparkles"
+            <SparklesIcon 
               size={20} 
               color={themeColors.secondary} 
             />
@@ -168,12 +154,6 @@ const styles = StyleSheet.create({
     fontSize: typography.h3.fontSize,
     fontWeight: '700',
     lineHeight: typography.h3.lineHeight,
-  },
-  headerSubtitle: {
-    fontSize: typography.caption.fontSize,
-    fontWeight: '500',
-    lineHeight: typography.caption.lineHeight,
-    marginTop: 2,
   },
   headerRight: {
     flexDirection: 'row',

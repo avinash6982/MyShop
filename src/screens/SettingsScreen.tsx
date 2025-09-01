@@ -4,31 +4,40 @@ import {
   Text,
   StyleSheet,
   SafeAreaView,
-  StatusBar,
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
+import { 
+  Cog6ToothIcon,
+  GlobeAltIcon,
+  SunIcon,
+  MoonIcon,
+  InformationCircleIcon,
+  StarIcon,
+  QuestionMarkCircleIcon,
+  ShoppingBagIcon,
+  HeartIcon
+} from 'react-native-heroicons/outline';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, borderRadius, shadows } from '../styles';
 import { ThemeToggle } from '../components/ThemeToggle';
-import { SimpleIcon } from '../components/SimpleIcons';
+import { CustomAppBar } from '../components/CustomAppBar';
 
 interface LanguageOption {
   code: string;
   name: string;
   nativeName: string;
-  flag: string;
 }
 
 const languages: LanguageOption[] = [
-  { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
-  { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
-  { code: 'he', name: 'Hebrew', nativeName: 'עברית', flag: '🇮🇱' },
-  { code: 'fa', name: 'Persian', nativeName: 'فارسی', flag: '🇮🇷' },
-  { code: 'ur', name: 'Urdu', nativeName: 'اردو', flag: '🇵🇰' },
-  { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית' },
+  { code: 'fa', name: 'Persian', nativeName: 'فارسی' },
+  { code: 'ur', name: 'Urdu', nativeName: 'اردو' },
+  { code: 'es', name: 'Spanish', nativeName: 'Español' },
+  { code: 'fr', name: 'French', nativeName: 'Français' },
 ];
 
 export const SettingsScreen: React.FC = () => {
@@ -40,7 +49,7 @@ export const SettingsScreen: React.FC = () => {
   }, [changeLanguage]);
 
   const renderSettingItem = (
-    iconName: string,
+    icon: React.ReactNode,
     title: string,
     subtitle?: string,
     onPress?: () => void,
@@ -67,11 +76,7 @@ export const SettingsScreen: React.FC = () => {
           styles.iconContainer,
           { backgroundColor: themeColors.primary + '20' }
         ]}>
-          <SimpleIcon 
-            name={iconName}
-            size={20} 
-            color={themeColors.primary} 
-          />
+          {icon}
         </View>
         <View style={styles.settingText}>
           <Text style={[styles.settingTitle, { color: themeColors.text }]}>
@@ -88,8 +93,7 @@ export const SettingsScreen: React.FC = () => {
       <View style={styles.settingItemRight}>
         {rightElement}
         {showChevron && onPress && (
-          <SimpleIcon 
-            name="chevronRight"
+          <Cog6ToothIcon 
             size={20} 
             color={themeColors.textSecondary} 
           />
@@ -118,7 +122,6 @@ export const SettingsScreen: React.FC = () => {
         activeOpacity={0.7}
       >
         <View style={styles.languageInfo}>
-          <Text style={styles.languageFlag}>{language.flag}</Text>
           <View style={styles.languageText}>
             <Text style={[
               styles.languageName,
@@ -152,40 +155,14 @@ export const SettingsScreen: React.FC = () => {
       styles.container,
       { backgroundColor: themeColors.background }
     ]}>
-      <StatusBar 
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={themeColors.surface}
-      />
       
-      {/* Header */}
-      <View style={[
-        styles.header,
-        {
-          backgroundColor: themeColors.surface,
-          borderBottomColor: themeColors.border,
-          shadowColor: themeColors.shadow,
-        },
-        isDark ? shadows.dark.small : shadows.light.small,
-      ]}>
-        <View style={[
-          styles.headerIcon,
-          { backgroundColor: themeColors.primary + '20' }
-        ]}>
-          <SimpleIcon 
-            name="settings"
-            size={28} 
-            color={themeColors.primary} 
-          />
-        </View>
-        <View style={styles.headerText}>
-          <Text style={[styles.headerTitle, { color: themeColors.text }]}>
-            Settings
-          </Text>
-          <Text style={[styles.headerSubtitle, { color: themeColors.textSecondary }]}>
-            Customize your experience
-          </Text>
-        </View>
-      </View>
+      {/* Custom App Bar */}
+      <CustomAppBar
+        screenName="Settings"
+        favoritesCount={0}
+        onFavoritesPress={() => console.log('Favorites pressed')}
+        onNotificationPress={() => console.log('Notifications pressed')}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -206,7 +183,7 @@ export const SettingsScreen: React.FC = () => {
             isDark ? shadows.dark.small : shadows.light.small,
           ]}>
             {renderSettingItem(
-              'globe',
+              <GlobeAltIcon size={20} color={themeColors.primary} />,
               'Language',
               'Choose your preferred language',
               undefined,
@@ -243,7 +220,7 @@ export const SettingsScreen: React.FC = () => {
             isDark ? shadows.dark.small : shadows.light.small,
           ]}>
             {renderSettingItem(
-              isDark ? 'moon' : 'sun',
+              isDark ? <MoonIcon size={20} color={themeColors.primary} /> : <SunIcon size={20} color={themeColors.primary} />,
               'Theme',
               isDark ? 'Dark mode enabled' : 'Light mode enabled',
               undefined,
@@ -267,7 +244,7 @@ export const SettingsScreen: React.FC = () => {
             isDark ? shadows.dark.small : shadows.light.small,
           ]}>
             {renderSettingItem(
-              'info',
+              <InformationCircleIcon size={20} color={themeColors.primary} />,
               'About MyShop',
               'Version 1.0.0 • Build 1',
               () => console.log('About pressed'),
@@ -276,7 +253,7 @@ export const SettingsScreen: React.FC = () => {
             )}
             
             {renderSettingItem(
-              'star',
+              <StarIcon size={20} color={themeColors.primary} />,
               'Rate App',
               'Share your feedback',
               () => console.log('Rate pressed'),
@@ -285,7 +262,7 @@ export const SettingsScreen: React.FC = () => {
             )}
             
             {renderSettingItem(
-              'support',
+              <QuestionMarkCircleIcon size={20} color={themeColors.primary} />,
               'Support',
               'Get help and contact us',
               () => console.log('Support pressed'),
@@ -309,7 +286,7 @@ export const SettingsScreen: React.FC = () => {
             isDark ? shadows.dark.small : shadows.light.small,
           ]}>
             {renderSettingItem(
-              'cart',
+              <ShoppingBagIcon size={20} color={themeColors.primary} />,
               'Shopping Cart',
               'Manage your cart items',
               () => console.log('Cart pressed'),
@@ -318,7 +295,7 @@ export const SettingsScreen: React.FC = () => {
             )}
             
             {renderSettingItem(
-              'heart',
+              <HeartIcon size={20} color={themeColors.primary} />,
               'Favorites',
               'View your saved items',
               () => console.log('Favorites pressed'),
@@ -335,35 +312,6 @@ export const SettingsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.lg,
-    borderBottomWidth: 1,
-    elevation: 2,
-  },
-  headerIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: spacing.md,
-  },
-  headerText: {
-    flex: 1,
-  },
-  headerTitle: {
-    fontSize: typography.h2.fontSize,
-    fontWeight: '700',
-    lineHeight: typography.h2.lineHeight,
-  },
-  headerSubtitle: {
-    fontSize: typography.bodySmall.fontSize,
-    fontWeight: '500',
-    marginTop: 2,
   },
   scrollView: {
     flex: 1,
@@ -448,10 +396,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
-  },
-  languageFlag: {
-    fontSize: 24,
-    marginRight: spacing.md,
   },
   languageText: {
     flex: 1,

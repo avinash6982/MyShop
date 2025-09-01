@@ -8,13 +8,14 @@ import {
   Image,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { HeartIcon } from 'react-native-heroicons/outline';
+import { HeartIcon as HeartSolidIcon } from 'react-native-heroicons/solid';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { Product } from '../types';
 import { colors, spacing, borderRadius, shadows, typography } from '../styles';
 import { formatPrice, truncateText } from '../utils/helpers';
 import { rtlStyle } from '../utils/rtl';
-import { SimpleIcon } from './SimpleIcons';
 
 interface ProductCardProps {
   product: Product;
@@ -86,8 +87,10 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
               {
                 backgroundColor: themeColors.surface,
                 shadowColor: themeColors.shadow,
-                ...rtlStyle.position(undefined, spacing.sm), // RTL-aware positioning
+                position: 'absolute',
                 top: spacing.sm,
+                right: isRTL ? undefined : spacing.sm,
+                left: isRTL ? spacing.sm : undefined,
               },
               isDark ? shadows.dark.small : shadows.light.small,
             ]}
@@ -97,11 +100,11 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
             accessibilityRole="button"
             testID={`favorite-button-${product.id}`}
           >
-            <SimpleIcon 
-              name={isFavorited ? 'heart' : 'heartOutline'}
-              size={20} 
-              color={isFavorited ? themeColors.error : themeColors.textSecondary} 
-            />
+            {isFavorited ? (
+              <HeartSolidIcon size={20} color={themeColors.error} />
+            ) : (
+              <HeartIcon size={20} color={themeColors.textSecondary} />
+            )}
           </TouchableOpacity>
         )}
 
@@ -110,8 +113,10 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
           styles.priceBadge,
           { 
             backgroundColor: themeColors.primary,
-            ...rtlStyle.position(spacing.sm, undefined), // RTL-aware positioning
+            position: 'absolute',
             bottom: spacing.sm,
+            left: isRTL ? undefined : spacing.sm,
+            right: isRTL ? spacing.sm : undefined,
           }
         ]}>
           <Text style={styles.priceBadgeText}>

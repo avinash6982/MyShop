@@ -11,6 +11,17 @@ import {
   StatusBar,
 } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
+import { 
+  ArrowLeftIcon,
+  ShareIcon,
+  HeartIcon,
+  StarIcon,
+  TruckIcon,
+  ShieldCheckIcon,
+  ArrowPathIcon,
+  ShoppingBagIcon
+} from 'react-native-heroicons/outline';
+import { HeartIcon as HeartSolidIcon } from 'react-native-heroicons/solid';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useFavorites } from '../hooks/useFavorites';
@@ -19,7 +30,6 @@ import { colors, spacing, borderRadius, typography, shadows } from '../styles';
 import { formatPrice, truncateText } from '../utils/helpers';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
-import { SimpleIcon } from '../components/SimpleIcons';
 
 const { width: screenWidth } = Dimensions.get('window');
 const isMobile = screenWidth < 768;
@@ -113,10 +123,6 @@ export const DetailsScreen: React.FC = () => {
         styles.container,
         { backgroundColor: themeColors.background }
       ]}>
-        <StatusBar 
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-          backgroundColor={themeColors.surface}
-        />
         <LoadingSpinner text="Loading product details..." />
       </SafeAreaView>
     );
@@ -129,10 +135,6 @@ export const DetailsScreen: React.FC = () => {
         styles.container,
         { backgroundColor: themeColors.background }
       ]}>
-        <StatusBar 
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-          backgroundColor={themeColors.surface}
-        />
         <EmptyState
           title="Product not found"
           message={error || "The product you're looking for doesn't exist."}
@@ -152,10 +154,6 @@ export const DetailsScreen: React.FC = () => {
       styles.container,
       { backgroundColor: themeColors.background }
     ]}>
-      <StatusBar 
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={themeColors.surface}
-      />
       
       {/* Header */}
       <View style={[
@@ -178,7 +176,7 @@ export const DetailsScreen: React.FC = () => {
           accessibilityRole="button"
           testID="back-button"
         >
-          <SimpleIcon name="arrow-left" size={24} color={themeColors.text} />
+          <ArrowLeftIcon size={24} color={themeColors.text} />
         </TouchableOpacity>
         
         <View style={styles.headerActions}>
@@ -193,7 +191,7 @@ export const DetailsScreen: React.FC = () => {
             accessibilityRole="button"
             testID="share-button"
           >
-            <SimpleIcon name="share" size={20} color={themeColors.textSecondary} />
+            <ShareIcon size={20} color={themeColors.textSecondary} />
           </TouchableOpacity>
           
           <TouchableOpacity
@@ -208,9 +206,9 @@ export const DetailsScreen: React.FC = () => {
             testID="details-favorite-button"
           >
             {isProductFavorited ? (
-              <SimpleIcon name="heart" size={20} color={themeColors.error} />
+              <HeartSolidIcon size={20} color={themeColors.error} />
             ) : (
-              <SimpleIcon name="heart" size={20} color={themeColors.textSecondary} />
+              <HeartIcon size={20} color={themeColors.textSecondary} />
             )}
           </TouchableOpacity>
         </View>
@@ -263,11 +261,7 @@ export const DetailsScreen: React.FC = () => {
             <View style={styles.stars}>
               {[1, 2, 3, 4, 5].map((star) => (
                 <View key={star} style={styles.star}>
-                  <SimpleIcon 
-                    name="star" 
-                    size={20} 
-                    color={themeColors.warning} 
-                  />
+                  <StarIcon size={20} color={themeColors.warning} />
                 </View>
               ))}
             </View>
@@ -310,19 +304,19 @@ export const DetailsScreen: React.FC = () => {
               Features
             </Text>
             <View style={styles.featureItem}>
-              <SimpleIcon name="truck" size={20} color={themeColors.success} />
+              <TruckIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
                 Free shipping on orders over $50
               </Text>
             </View>
             <View style={styles.featureItem}>
-              <SimpleIcon name="shield-check" size={20} color={themeColors.success} />
+              <ShieldCheckIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
                 1 year warranty included
               </Text>
             </View>
             <View style={styles.featureItem}>
-              <SimpleIcon name="arrow-path" size={20} color={themeColors.success} />
+              <ArrowPathIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
                 30-day return policy
               </Text>
@@ -377,7 +371,7 @@ export const DetailsScreen: React.FC = () => {
           accessibilityRole="button"
           testID="add-to-cart-button"
         >
-          <SimpleIcon name="shopping-cart" size={20} color="#FFFFFF" />
+          <ShoppingBagIcon size={20} color="#FFFFFF" />
           <Text style={styles.addToCartText}>Add to Cart</Text>
         </TouchableOpacity>
       </View>

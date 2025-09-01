@@ -1,12 +1,15 @@
 // Components will be exported here as they are created
-export { Counter } from './Counter';
-export { LanguageSwitch } from './LanguageSwitch';
-export { ProductCard } from './ProductCard';
-export { SearchBar } from './SearchBar';
-export { LoadingSpinner } from './LoadingSpinner';
-export { EmptyState } from './EmptyState';
 export { AppHeader } from './AppHeader';
+export { CustomAppBar } from './CustomAppBar';
 export { CategoryFilter } from './CategoryFilter';
-export { ProductGrid } from './ProductGrid';
-export { ThemeToggle } from './ThemeToggle';
+export { Counter } from './Counter';
+export { EmptyState } from './EmptyState';
 export { FloatingActionButton } from './FloatingActionButton';
+export { LanguageSwitch } from './LanguageSwitch';
+export { LoadingSpinner } from './LoadingSpinner';
+export { ProductCard } from './ProductCard';
+export { ProductGrid } from './ProductGrid';
+export { RestartTest } from './RestartTest';
+export { SearchBar } from './SearchBar';
+export { SimpleIcon } from './SimpleIcons';
+export { ThemeToggle } from './ThemeToggle';

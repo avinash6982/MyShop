@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { I18nManager, Alert } from 'react-native';
+import { I18nManager, Alert, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isRTLLanguage, forceRTL, forceLTR } from '../utils/rtl';
 import { restartApp, isRestartRequired } from '../utils/restart';
@@ -71,8 +71,9 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
           await forceLTR();
         }
         
-        setCurrentLanguage(language);
+        // Change i18n language first, then update state
         await i18n.changeLanguage(language);
+        setCurrentLanguage(language);
       } else {
         // Default to English if no saved language
         setCurrentLanguage('en');
@@ -95,14 +96,19 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
     try {
       setIsLoading(true);
       
-      // Update i18n
-      await i18n.changeLanguage(language);
+      console.log(`Changing language from ${currentLanguage} to ${language}`);
       
-      // Handle RTL layout changes
+      // Handle RTL layout changes first
       const newIsRTL = isRTLLanguage(language);
+      const currentIsRTL = isRTLLanguage(currentLanguage);
       
       // Check if restart is required for layout changes
-      if (isRestartRequired(isRTL, newIsRTL)) {
+      if (isRestartRequired(currentIsRTL, newIsRTL)) {
+        console.log('Layout direction change detected, restart required');
+        
+        // Save the new language first
+        await AsyncStorage.setItem('user-language', language);
+        
         // Apply the new layout direction
         if (newIsRTL) {
           await forceRTL();
@@ -110,42 +116,64 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
           await forceLTR();
         }
         
-        // Show restart alert
-        Alert.alert(
-          'Restart Required',
-          'The app needs to restart to apply the layout changes. Please close and reopen the app.',
-          [
-            {
-              text: 'Restart Now',
-              onPress: () => {
-                // Save the new language first
-                AsyncStorage.setItem('user-language', language);
-                setCurrentLanguage(language);
-                setIsRTL(newIsRTL);
-                
-                // Then restart the app
-                restartApp();
+        // Update i18n language
+        await i18n.changeLanguage(language);
+        
+        // Update local state
+        setCurrentLanguage(language);
+        setIsRTL(newIsRTL);
+        
+        // Show platform-specific restart message
+        if (Platform.OS === 'web') {
+          // On web, show confirmation and restart immediately
+          Alert.alert(
+            'Reload Required',
+            'The app will reload to apply the layout changes.',
+            [
+              {
+                text: 'Reload Now',
+                onPress: () => {
+                  restartApp();
+                },
               },
-            },
-            {
-              text: 'Later',
-              onPress: () => {
-                // Save the new language but don't restart
-                AsyncStorage.setItem('user-language', language);
-                setCurrentLanguage(language);
-                setIsRTL(newIsRTL);
-                setIsLoading(false);
+              {
+                text: 'Cancel',
+                onPress: () => {
+                  setIsLoading(false);
+                },
+                style: 'cancel',
               },
-              style: 'cancel',
-            },
-          ],
-          { cancelable: false }
-        );
+            ],
+            { cancelable: false }
+          );
+        } else {
+          // On native platforms, show immediate restart message
+          Alert.alert(
+            'Restarting App',
+            'The app will automatically restart to apply the layout changes.',
+            [
+              {
+                text: 'OK',
+                onPress: () => {
+                  // Immediately restart the app
+                  restartApp();
+                },
+              },
+            ],
+            { cancelable: false }
+          );
+        }
         
         return; // Exit early since we're handling restart
       }
       
       // No restart required, just update normally
+      console.log('No restart required, updating language normally');
+      
+      // Update i18n language first
+      await i18n.changeLanguage(language);
+      
+      // Update RTL layout if needed
       if (newIsRTL !== isRTL) {
         if (newIsRTL) {
           await forceRTL();
@@ -160,8 +188,16 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       
       // Update local state
       setCurrentLanguage(language);
+      
+      console.log(`Language successfully changed to ${language}`);
     } catch (error) {
       console.error('Error changing language:', error);
+      // Revert to previous language on error
+      try {
+        await i18n.changeLanguage(currentLanguage);
+      } catch (revertError) {
+        console.error('Error reverting language:', revertError);
+      }
     } finally {
       setIsLoading(false);
     }

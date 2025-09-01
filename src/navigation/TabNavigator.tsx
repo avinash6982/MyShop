@@ -1,10 +1,14 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text, StyleSheet } from 'react-native';
+import { 
+  HomeIcon, 
+  HeartIcon, 
+  Cog6ToothIcon 
+} from 'react-native-heroicons/outline';
 import { MainTabParamList } from '../types';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
-import { SimpleIcon } from '../components/SimpleIcons';
 
 // Import screens
 import { ListScreen, FavoritesScreen, SettingsScreen } from '../screens';
@@ -36,26 +40,13 @@ export const TabNavigator: React.FC = () => {
           fontWeight: '600',
           marginTop: 4,
         },
-        headerStyle: {
-          backgroundColor: themeColors.surface,
-          elevation: 0,
-          shadowOpacity: 0,
-          borderBottomWidth: 1,
-          borderBottomColor: themeColors.border,
-        },
-        headerTintColor: themeColors.text,
-        headerTitleStyle: {
-          fontWeight: '700',
-          fontSize: 20,
-        },
-        headerShadowVisible: false,
+        headerShown: false, // Remove default headers
       }}
     >
       <Tab.Screen
         name="List"
         component={ListScreen}
         options={{
-          title: 'Products',
           tabBarLabel: 'Products',
           tabBarIcon: ({ color, size, focused }) => (
             <TabIcon 
@@ -71,7 +62,6 @@ export const TabNavigator: React.FC = () => {
         name="Favorites"
         component={FavoritesScreen}
         options={{
-          title: 'Favorites',
           tabBarLabel: 'Favorites',
           tabBarIcon: ({ color, size, focused }) => (
             <TabIcon 
@@ -87,7 +77,6 @@ export const TabNavigator: React.FC = () => {
         name="Settings"
         component={SettingsScreen}
         options={{
-          title: 'Settings',
           tabBarLabel: 'Settings',
           tabBarIcon: ({ color, size, focused }) => (
             <TabIcon 
@@ -103,7 +92,7 @@ export const TabNavigator: React.FC = () => {
   );
 };
 
-// Modern tab icon component using SimpleIcon
+// Modern tab icon component using Heroicons
 const TabIcon: React.FC<{ 
   iconName: string; 
   color: string; 
@@ -111,6 +100,19 @@ const TabIcon: React.FC<{
   focused: boolean;
 }> = ({ iconName, color, size, focused }) => {
   const { colors: themeColors } = useTheme();
+  
+  const renderIcon = () => {
+    switch (iconName) {
+      case 'home':
+        return <HomeIcon size={size * 0.8} color={color} />;
+      case 'heart':
+        return <HeartIcon size={size * 0.8} color={color} />;
+      case 'settings':
+        return <Cog6ToothIcon size={size * 0.8} color={color} />;
+      default:
+        return <HomeIcon size={size * 0.8} color={color} />;
+    }
+  };
   
   return (
     <View style={[
@@ -121,7 +123,7 @@ const TabIcon: React.FC<{
         padding: 8,
       }
     ]}>
-      <SimpleIcon name={iconName} size={size * 0.8} color={color} />
+      {renderIcon()}
     </View>
   );
 };

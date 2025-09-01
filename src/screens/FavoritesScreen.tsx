@@ -8,6 +8,7 @@ import {
   Alert,
   Text,
   TouchableOpacity,
+  SafeAreaView,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../hooks';
@@ -19,6 +20,7 @@ import { getGridColumns, getGridSpacing } from '../utils/helpers';
 import { ProductCard } from '../components/ProductCard';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
+import { CustomAppBar } from '../components/CustomAppBar';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -104,7 +106,7 @@ export const FavoritesScreen: React.FC = () => {
         <EmptyState
           title="Something went wrong"
           message="Failed to load your favorites. Please check your connection and try again."
-          icon="⚠️"
+          icon="error"
           actionText="Try Again"
           onAction={handleRefresh}
           showAction={true}
@@ -117,7 +119,7 @@ export const FavoritesScreen: React.FC = () => {
         <EmptyState
           title="No favorites yet"
           message="Start adding products to your favorites to see them here. Tap the heart icon on any product to add it to your favorites."
-          icon="❤️"
+          icon="empty"
           actionText="Browse Products"
           onAction={() => navigation.navigate('MainTabs', { screen: 'List' })}
           showAction={true}
@@ -131,20 +133,28 @@ export const FavoritesScreen: React.FC = () => {
   // Loading state
   if (loading && favorites.length === 0) {
     return (
-      <View style={[
+      <SafeAreaView style={[
         styles.container,
         { backgroundColor: isDark ? themeColors.background : themeColors.background }
       ]}>
         <LoadingSpinner text="Loading favorites..." />
-      </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={[
+    <SafeAreaView style={[
       styles.container,
       { backgroundColor: isDark ? themeColors.background : themeColors.background }
     ]}>
+      {/* Custom App Bar */}
+      <CustomAppBar
+        screenName="Favorites"
+        favoritesCount={favorites.length}
+        onFavoritesPress={() => navigation.navigate('List')}
+        onNotificationPress={() => console.log('Notifications pressed')}
+      />
+
       {/* Header with Clear All button */}
       {favorites.length > 0 && (
         <View style={styles.header}>
@@ -212,7 +222,7 @@ export const FavoritesScreen: React.FC = () => {
         accessibilityLabel="Favorites list"
         testID="favorites-list"
       />
-    </View>
+    </SafeAreaView>
   );
 };
 
