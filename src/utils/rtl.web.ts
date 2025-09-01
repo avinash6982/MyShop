@@ -10,13 +10,22 @@ export const isRTLLanguage = (languageCode: string): boolean => {
 };
 
 /**
+ * Check if we're running on web platform
+ */
+const isWebPlatform = (): boolean => {
+  return typeof (globalThis as any).document !== 'undefined' && typeof (globalThis as any).window !== 'undefined';
+};
+
+/**
  * Force RTL layout for the app (web-compatible)
  */
 export const forceRTL = async (): Promise<void> => {
   try {
-    // On web, we can set the dir attribute on the document
-    document.documentElement.dir = 'rtl';
-    document.body.dir = 'rtl';
+    if (isWebPlatform()) {
+      // On web, we can set the dir attribute on the document
+      (globalThis as any).document.documentElement.dir = 'rtl';
+      (globalThis as any).document.body.dir = 'rtl';
+    }
   } catch (error) {
     console.warn('Error forcing RTL:', error);
   }
@@ -27,9 +36,11 @@ export const forceRTL = async (): Promise<void> => {
  */
 export const forceLTR = async (): Promise<void> => {
   try {
-    // On web, we can set the dir attribute on the document
-    document.documentElement.dir = 'ltr';
-    document.body.dir = 'ltr';
+    if (isWebPlatform()) {
+      // On web, we can set the dir attribute on the document
+      (globalThis as any).document.documentElement.dir = 'ltr';
+      (globalThis as any).document.body.dir = 'ltr';
+    }
   } catch (error) {
     console.warn('Error forcing LTR:', error);
   }
@@ -39,7 +50,15 @@ export const forceLTR = async (): Promise<void> => {
  * Get the current RTL state (web-compatible)
  */
 export const isCurrentlyRTL = (): boolean => {
-  return document.documentElement.dir === 'rtl' || document.body.dir === 'rtl';
+  try {
+    if (isWebPlatform()) {
+      return (globalThis as any).document.documentElement.dir === 'rtl' || (globalThis as any).document.body.dir === 'rtl';
+    }
+    return false;
+  } catch (error) {
+    console.warn('Error checking RTL state:', error);
+    return false;
+  }
 };
 
 /**

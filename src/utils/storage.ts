@@ -70,7 +70,8 @@ export const storage = {
   // Get all keys
   async getAllKeys(): Promise<string[]> {
     try {
-      return await AsyncStorage.getAllKeys();
+      const keys = await AsyncStorage.getAllKeys();
+      return Array.from(keys);
     } catch (error) {
       throw new StorageError(
         `Failed to get storage keys: ${error instanceof Error ? error.message : 'Unknown error'}`

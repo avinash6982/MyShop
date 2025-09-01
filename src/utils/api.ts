@@ -22,8 +22,57 @@ export class ApiError extends Error {
   }
 }
 
-// Fetch products from the mock API
+// Cache configuration
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+const cache = new Map<string, { data: any; timestamp: number }>();
+
+// Cache utilities
+export const cacheUtils = {
+  // Get cached data if still valid
+  get<T>(key: string): T | null {
+    const cached = cache.get(key);
+    if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+      return cached.data;
+    }
+    return null;
+  },
+
+  // Set cache data with timestamp
+  set<T>(key: string, data: T): void {
+    cache.set(key, { data, timestamp: Date.now() });
+  },
+
+  // Clear expired cache entries
+  cleanup(): void {
+    const now = Date.now();
+    for (const [key, value] of cache.entries()) {
+      if (now - value.timestamp >= CACHE_DURATION) {
+        cache.delete(key);
+      }
+    }
+  },
+
+  // Clear all cache
+  clear(): void {
+    cache.clear();
+  },
+
+  // Get cache size
+  size(): number {
+    return cache.size;
+  }
+};
+
+// Fetch products from the mock API with caching
 export const fetchProducts = async (): Promise<Product[]> => {
+  const cacheKey = 'products';
+  
+  // Check cache first
+  const cached = cacheUtils.get<Product[]>(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
   try {
     const response = await fetch(API_URL);
     
@@ -48,6 +97,9 @@ export const fetchProducts = async (): Promise<Product[]> => {
       }
       return item as Product;
     });
+    
+    // Cache the successful response
+    cacheUtils.set(cacheKey, products);
     
     return products;
   } catch (error) {
@@ -83,7 +135,7 @@ export const fetchProductsWithRetry = async (
       }
       
       // Wait before retrying
-      await new Promise(resolve => setTimeout(resolve, delay * attempt));
+      await new Promise<void>(resolve => setTimeout(resolve, delay * attempt));
     }
   }
   
@@ -143,4 +195,78 @@ export const filterProductsByPrice = (
     }
     return true;
   });
+};
+
+// Enhanced search with multiple criteria
+export const advancedSearch = (
+  products: Product[],
+  criteria: {
+    query?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    category?: string;
+  }
+): Product[] => {
+  let filtered = products;
+
+  // Apply search query
+  if (criteria.query?.trim()) {
+    filtered = searchProducts(filtered, criteria.query);
+  }
+
+  // Apply price filter
+  if (criteria.minPrice !== undefined || criteria.maxPrice !== undefined) {
+    filtered = filterProductsByPrice(filtered, criteria.minPrice, criteria.maxPrice);
+  }
+
+  // Apply category filter (if implemented in future)
+  if (criteria.category) {
+    // This can be extended when categories are added to products
+    filtered = filtered.filter(product => 
+      product.description.toLowerCase().includes(criteria.category!.toLowerCase())
+    );
+  }
+
+  return filtered;
+};
+
+// Get product by ID with caching
+export const getProductById = async (id: string): Promise<Product | null> => {
+  const cacheKey = `product_${id}`;
+  
+  // Check cache first
+  const cached = cacheUtils.get<Product>(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  try {
+    const products = await fetchProducts();
+    const product = products.find(p => p.id === id);
+    
+    if (product) {
+      // Cache individual product
+      cacheUtils.set(cacheKey, product);
+      return product;
+    }
+    
+    return null;
+  } catch (error) {
+    console.error('Error fetching product by ID:', error);
+    return null;
+  }
+};
+
+// Refresh cache (useful for pull-to-refresh)
+export const refreshCache = (): void => {
+  cacheUtils.clear();
+};
+
+// Get cache statistics
+export const getCacheStats = () => {
+  return {
+    size: cacheUtils.size(),
+    keys: Array.from(cache.keys()),
+    timestamp: Date.now()
+  };
 };

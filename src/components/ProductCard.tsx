@@ -11,9 +11,10 @@ import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { Product } from '../types';
-import { colors, spacing, borderRadius, typography } from '../styles';
+import { colors, spacing, borderRadius, shadows, typography } from '../styles';
 import { formatPrice, truncateText } from '../utils/helpers';
 import { rtlStyle } from '../utils/rtl';
+import { SimpleIcon } from './SimpleIcons';
 
 interface ProductCardProps {
   product: Product;
@@ -31,12 +32,12 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
   isFavorited = false,
   showFavoriteButton = true,
 }) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
 
   const handlePress = () => {
-    navigation.navigate('ProductDetails' as never, { productId: product.id } as never);
+    navigation.navigate('ProductDetails', { productId: product.id });
   };
 
   const handleFavoriteToggle = () => {
@@ -48,26 +49,26 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
   const cardStyle = [
     styles.card,
     {
-      backgroundColor: isDark ? themeColors.surface : themeColors.surface,
-      borderColor: isDark ? themeColors.border : themeColors.border,
-      shadowColor: isDark ? themeColors.shadow : themeColors.shadow,
+      backgroundColor: themeColors.surface,
+      shadowColor: themeColors.shadow,
     },
+    isDark ? shadows.dark.medium : shadows.light.medium,
   ];
 
-  const textColor = isDark ? themeColors.text : themeColors.text;
-  const secondaryTextColor = isDark ? themeColors.textSecondary : themeColors.textSecondary;
+  const textColor = themeColors.text;
+  const secondaryTextColor = themeColors.textSecondary;
 
   return (
     <TouchableOpacity
       style={cardStyle}
       onPress={handlePress}
-      activeOpacity={0.7}
+      activeOpacity={0.9}
       accessible={true}
       accessibilityLabel={`Product: ${product.name}, Price: ${formatPrice(product.price)}`}
       accessibilityRole="button"
       testID={`product-card-${product.id}`}
     >
-      {/* Product Image */}
+      {/* Product Image Container */}
       <View style={styles.imageContainer}>
         <Image
           source={{ uri: product.image }}
@@ -83,9 +84,10 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
             style={[
               styles.favoriteButton,
               {
-                backgroundColor: isDark ? themeColors.surface : themeColors.surface,
-                borderColor: isDark ? themeColors.border : themeColors.border,
+                backgroundColor: themeColors.surface,
+                shadowColor: themeColors.shadow,
               },
+              isDark ? shadows.dark.small : shadows.light.small,
             ]}
             onPress={handleFavoriteToggle}
             accessible={true}
@@ -93,21 +95,27 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
             accessibilityRole="button"
             testID={`favorite-button-${product.id}`}
           >
-            <Text style={[
-              styles.favoriteIcon,
-              { color: isFavorited ? themeColors.error : themeColors.textSecondary }
-            ]}>
-              {isFavorited ? '❤️' : '🤍'}
-            </Text>
+            <SimpleIcon 
+              name={isFavorited ? 'heart' : 'heartOutline'}
+              size={20} 
+              color={isFavorited ? themeColors.error : themeColors.textSecondary} 
+            />
           </TouchableOpacity>
         )}
+
+        {/* Price Badge */}
+        <View style={[
+          styles.priceBadge,
+          { backgroundColor: themeColors.primary }
+        ]}>
+          <Text style={styles.priceBadgeText}>
+            {formatPrice(product.price)}
+          </Text>
+        </View>
       </View>
 
       {/* Product Info */}
-      <View style={[
-        styles.infoContainer,
-        { alignItems: isRTL ? 'flex-end' : 'flex-start' }
-      ]}>
+      <View style={styles.productInfo}>
         {/* Product Name */}
         <Text
           style={[
@@ -120,28 +128,31 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
           {product.name}
         </Text>
 
-        {/* Product Description */}
+        {/* Description */}
         <Text
           style={[
-            styles.productDescription,
+            styles.description,
             { color: secondaryTextColor },
             { textAlign: isRTL ? 'right' : 'left' }
           ]}
           numberOfLines={2}
         >
-          {truncateText(product.description, 80)}
+          {truncateText(product.description, 60)}
         </Text>
 
-        {/* Price */}
-        <Text
-          style={[
-            styles.price,
-            { color: themeColors.primary },
-            { textAlign: isRTL ? 'right' : 'left' }
-          ]}
-        >
-          {formatPrice(product.price)}
-        </Text>
+        {/* Rating and Reviews Placeholder */}
+        <View style={styles.ratingContainer}>
+          <View style={styles.ratingStars}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Text key={star} style={[styles.star, { color: themeColors.warning }]}>
+                ★
+              </Text>
+            ))}
+          </View>
+          <Text style={[styles.reviewCount, { color: secondaryTextColor }]}>
+            (24 reviews)
+          </Text>
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -149,42 +160,50 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: borderRadius.md,
-    borderWidth: 1,
+    borderRadius: borderRadius.lg,
     overflow: 'hidden',
-    elevation: 2,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    marginBottom: spacing.md,
+    flex: 1,
+    marginHorizontal: spacing.xs,
   },
   imageContainer: {
     position: 'relative',
     width: '100%',
-    height: isMobile ? 160 : 180,
+    height: isMobile ? 180 : 200,
+    borderRadius: borderRadius.md,
+    overflow: 'hidden',
   },
   image: {
     width: '100%',
     height: '100%',
+    borderRadius: borderRadius.md,
   },
   favoriteButton: {
     position: 'absolute',
     top: spacing.sm,
     right: spacing.sm,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 1,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
+    elevation: 4,
+  },
+  priceBadge: {
+    position: 'absolute',
+    bottom: spacing.sm,
+    left: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: borderRadius.md,
     elevation: 2,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
   },
-  favoriteIcon: {
-    fontSize: 16,
+  priceBadgeText: {
+    color: '#FFFFFF',
+    fontSize: typography.label.fontSize,
+    fontWeight: '700',
   },
-  infoContainer: {
+  productInfo: {
     padding: spacing.md,
   },
   productName: {
@@ -193,17 +212,27 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
     lineHeight: typography.body.lineHeight,
   },
-  productDescription: {
+  description: {
     fontSize: typography.bodySmall.fontSize,
-    marginBottom: spacing.sm,
     lineHeight: typography.bodySmall.lineHeight,
+    marginBottom: spacing.sm,
     opacity: 0.8,
   },
-  price: {
-    fontSize: typography.label.fontSize,
-    fontWeight: '700',
-    lineHeight: typography.label.lineHeight,
+  ratingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  ratingStars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  star: {
+    fontSize: 14,
+    marginRight: 2,
+  },
+  reviewCount: {
+    fontSize: typography.caption.fontSize,
+    fontWeight: '500',
   },
 });
-
-ProductCard.displayName = 'ProductCard';

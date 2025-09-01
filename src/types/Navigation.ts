@@ -8,6 +8,7 @@ export type RootStackParamList = {
 export type MainTabParamList = {
   List: undefined;
   Favorites: undefined;
+  Settings: undefined;
 };
 
 export type ProductDetailsScreenParams = {
