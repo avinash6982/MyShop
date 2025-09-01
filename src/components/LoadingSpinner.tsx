@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { colors, spacing, typography, shadows } from '../styles';
 import { SimpleIcon } from './SimpleIcons';
@@ -14,13 +15,17 @@ interface LoadingSpinnerProps {
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 'large',
   color,
-  text = 'Loading...',
+  text,
   showText = true,
 }) => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark } = useTheme();
   
   const spinnerColor = color || themeColors.primary;
   const textColor = themeColors.textSecondary;
+  
+  // Use provided text or fallback to translation
+  const displayText = text || t('loading.loading');
 
   return (
     <View style={styles.container}>
@@ -31,19 +36,12 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
           shadowColor: themeColors.shadow,
         },
         isDark ? shadows.dark.medium : shadows.light.medium,
-      ]}>
-        <View style={styles.iconContainer}>
-          <SimpleIcon 
-            name="sparkles"
-            size={32} 
-            color={themeColors.primary} 
-          />
-        </View>
+      ]}> 
         <ActivityIndicator
           size={size}
           color={spinnerColor}
           accessible={true}
-          accessibilityLabel="Loading indicator"
+          accessibilityLabel={t('loading.loadingIndicator')}
           testID="loading-spinner"
           style={styles.spinner}
         />
@@ -51,7 +49,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
       
       {showText && (
         <Text style={[styles.text, { color: textColor }]}>
-          {text}
+          {displayText}
         </Text>
       )}
     </View>

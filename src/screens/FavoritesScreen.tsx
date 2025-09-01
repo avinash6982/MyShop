@@ -11,6 +11,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useFavorites } from '../hooks/useFavorites';
@@ -25,6 +26,7 @@ import { CustomAppBar } from '../components/CustomAppBar';
 const { width: screenWidth } = Dimensions.get('window');
 
 export const FavoritesScreen: React.FC = () => {
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
@@ -55,32 +57,32 @@ export const FavoritesScreen: React.FC = () => {
     try {
       await refreshFavorites();
     } catch (error) {
-      Alert.alert('Error', 'Failed to refresh favorites. Please try again.');
+      Alert.alert(t('errors.error'), t('errors.failedToRefresh'));
     }
-  }, [refreshFavorites]);
+  }, [refreshFavorites, t]);
 
   // Handle clear all favorites
   const handleClearAll = useCallback(() => {
     Alert.alert(
-      'Clear All Favorites',
-      'Are you sure you want to remove all products from your favorites?',
+      t('favorites.clearAllTitle'),
+      t('favorites.clearAllMessage'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('favorites.cancel'), style: 'cancel' },
         {
-          text: 'Clear All',
+          text: t('favorites.clearAll'),
           style: 'destructive',
           onPress: async () => {
             try {
               await clearFavorites();
-              Alert.alert('Success', 'All favorites have been cleared.');
+              Alert.alert(t('favorites.success'), t('favorites.allCleared'));
             } catch (error) {
-              Alert.alert('Error', 'Failed to clear favorites. Please try again.');
+              Alert.alert(t('errors.error'), t('errors.failedToClear'));
             }
           },
         },
       ]
     );
-  }, [clearFavorites]);
+  }, [clearFavorites, t]);
 
   // Handle product press
   const handleProductPress = useCallback((product: Product) => {
@@ -104,10 +106,10 @@ export const FavoritesScreen: React.FC = () => {
     if (error) {
       return (
         <EmptyState
-          title="Something went wrong"
-          message="Failed to load your favorites. Please check your connection and try again."
+          title={t('errors.general')}
+          message={t('errors.failedToLoadFavorites')}
           icon="error"
-          actionText="Try Again"
+          actionText={t('errors.retry')}
           onAction={handleRefresh}
           showAction={true}
         />
@@ -117,10 +119,10 @@ export const FavoritesScreen: React.FC = () => {
     if (favorites.length === 0) {
       return (
         <EmptyState
-          title="No favorites yet"
-          message="Start adding products to your favorites to see them here. Tap the heart icon on any product to add it to your favorites."
+          title={t('favorites.empty')}
+          message={t('favorites.startAdding')}
           icon="empty"
-          actionText="Browse Products"
+          actionText={t('favorites.browseProducts')}
           onAction={() => navigation.navigate('MainTabs', { screen: 'List' })}
           showAction={true}
         />
@@ -128,7 +130,7 @@ export const FavoritesScreen: React.FC = () => {
     }
 
     return null;
-  }, [loading, error, favorites.length, handleRefresh, navigation]);
+  }, [loading, error, favorites.length, handleRefresh, navigation, t]);
 
   // Loading state
   if (loading && favorites.length === 0) {
@@ -137,7 +139,7 @@ export const FavoritesScreen: React.FC = () => {
         styles.container,
         { backgroundColor: isDark ? themeColors.background : themeColors.background }
       ]}>
-        <LoadingSpinner text="Loading favorites..." />
+        <LoadingSpinner text={t('loading.loadingFavorites')} />
       </SafeAreaView>
     );
   }
@@ -164,7 +166,7 @@ export const FavoritesScreen: React.FC = () => {
               { textAlign: isRTL ? 'right' : 'left' }
             ]}
           >
-            {favorites.length} {favorites.length === 1 ? 'favorite' : 'favorites'}
+            {favorites.length} {favorites.length === 1 ? t('common.favorite') : t('common.favorites')}
           </Text>
           <TouchableOpacity
             style={[
@@ -176,12 +178,12 @@ export const FavoritesScreen: React.FC = () => {
             ]}
             onPress={handleClearAll}
             accessible={true}
-            accessibilityLabel="Clear all favorites"
+            accessibilityLabel={t('accessibility.clearAllFavorites')}
             accessibilityRole="button"
             testID="clear-all-favorites-button"
           >
             <Text style={[styles.clearAllButtonText, { color: themeColors.surface }]}>
-              Clear All
+              {t('favorites.clearAll')}
             </Text>
           </TouchableOpacity>
         </View>

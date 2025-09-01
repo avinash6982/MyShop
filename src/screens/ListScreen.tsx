@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useProducts } from '../hooks/useProducts';
@@ -12,9 +13,9 @@ import { EmptyState } from '../components/EmptyState';
 import { CustomAppBar } from '../components/CustomAppBar';
 import { CategoryFilter } from '../components/CategoryFilter';
 import { ProductGrid } from '../components/ProductGrid';
-import { i18n } from '../i18n';
 
 export const ListScreen: React.FC = () => {
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
@@ -116,10 +117,10 @@ export const ListScreen: React.FC = () => {
     if (error) {
       return (
         <EmptyState
-          title="Something went wrong"
-          message="Failed to load products. Please check your connection and try again."
+          title={t('errors.general')}
+          message={t('errors.failedToLoadProducts')}
           icon="error"
-          actionText="Try Again"
+          actionText={t('errors.retry')}
           onAction={handleRefresh}
           showAction={true}
         />
@@ -129,10 +130,10 @@ export const ListScreen: React.FC = () => {
     if (searchQuery && filteredProducts.length === 0) {
       return (
         <EmptyState
-          title="No products found"
-          message={`No products match your search for "${searchQuery}". Try adjusting your search terms.`}
+          title={t('errors.noProductsFound')}
+          message={t('errors.noProductsMatch', { query: searchQuery })}
           icon="search"
-          actionText="Clear Search"
+          actionText={t('search.clearSearch')}
           onAction={() => handleSearch('')}
           showAction={true}
         />
@@ -142,10 +143,10 @@ export const ListScreen: React.FC = () => {
     if (selectedCategory !== 'all' && filteredProducts.length === 0) {
       return (
         <EmptyState
-          title="No products in category"
-          message={`No products found in the "${selectedCategory}" category. Try selecting a different category.`}
+          title={t('errors.noProductsInCategory')}
+          message={t('errors.noProductsInCategoryMessage', { category: selectedCategory })}
           icon="empty"
-          actionText="Show All"
+          actionText={t('errors.showAll')}
           onAction={() => handleCategorySelect('all')}
           showAction={true}
         />
@@ -155,8 +156,8 @@ export const ListScreen: React.FC = () => {
     if (filteredProducts.length === 0) {
       return (
         <EmptyState
-          title="No products available"
-          message="There are no products available at the moment. Please check back later."
+          title={t('errors.noProductsAvailable')}
+          message={t('errors.noProductsAvailableMessage')}
           icon="empty"
         />
       );
@@ -173,6 +174,7 @@ export const ListScreen: React.FC = () => {
     handleRefresh,
     handleSearch,
     handleCategorySelect,
+    t,
   ]);
 
   // Loading state
@@ -181,7 +183,7 @@ export const ListScreen: React.FC = () => {
       <SafeAreaView
         style={[styles.container, { backgroundColor: themeColors.background }]}
       >
-        <LoadingSpinner text="Loading products..." />
+        <LoadingSpinner text={t('loading.loadingProducts')} />
       </SafeAreaView>
     );
   }
@@ -201,7 +203,7 @@ export const ListScreen: React.FC = () => {
       {/* Search Bar */}
       <SearchBar
         onSearch={handleSearch}
-        placeholder="Search products..."
+        placeholder={t('search.placeholder')}
         initialValue={searchQuery}
         debounceMs={300}
       />

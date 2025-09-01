@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Import translation files from the locales index
-import { en, ar, he, fa, ur, es, fr } from './locales';
+import { en, ar, es, fr } from './locales';
 
 // Language detection and storage
 const LANGUAGE_DETECTOR = {
@@ -59,9 +59,6 @@ i18n
     resources: {
       en: { translation: en },
       ar: { translation: ar },
-      he: { translation: he },
-      fa: { translation: fa },
-      ur: { translation: ur },
       es: { translation: es },
       fr: { translation: fr },
     },

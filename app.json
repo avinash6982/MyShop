@@ -1,4 +1,7 @@
 {
   "name": "MyShop",
-  "displayName": "MyShop"
+  "displayName": "MyShop",
+  "expo": {
+    "scheme": "myshoplite"
+  }
 }

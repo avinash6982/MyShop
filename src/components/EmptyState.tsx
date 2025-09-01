@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { colors, spacing, typography, borderRadius, shadows } from '../styles';
@@ -18,12 +19,16 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   title,
   message,
   icon = 'empty',
-  actionText = 'Try Again',
+  actionText,
   onAction,
   showAction = false,
 }) => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
+
+  // Use provided actionText or fallback to translation
+  const displayActionText = actionText || t('common.tryAgain');
 
   const getIcon = () => {
     switch (icon) {
@@ -103,12 +108,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           style={actionButtonStyle}
           onPress={onAction}
           accessible={true}
-          accessibilityLabel={actionText}
+          accessibilityLabel={displayActionText}
           accessibilityRole="button"
           testID="empty-state-action-button"
           activeOpacity={0.8}
         >
-          <Text style={actionButtonTextStyle}>{actionText}</Text>
+          <Text style={actionButtonTextStyle}>{displayActionText}</Text>
         </TouchableOpacity>
       )}
     </View>

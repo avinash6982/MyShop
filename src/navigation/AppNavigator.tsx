@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { LinkingOptions } from '@react-navigation/native';
-import { StatusBar, Platform } from 'react-native';
+import { StatusBar, Platform, Linking } from 'react-native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { StackNavigator } from './StackNavigator';
 import { RootStackParamList } from '../types/Navigation';
+import { WebDeepLinkHandler } from '../components/WebDeepLinkHandler';
 
 export const AppNavigator: React.FC = () => {
   const { colors: themeColors, isDark } = useTheme();
@@ -16,6 +17,7 @@ export const AppNavigator: React.FC = () => {
     prefixes: [
       'myshoplite://', // Native deep link scheme
       'https://myshop.com', // Web deep link
+      'http://localhost:8081', // Development server
     ],
     config: {
       screens: {
@@ -23,10 +25,32 @@ export const AppNavigator: React.FC = () => {
           screens: {
             List: 'products',
             Favorites: 'favorites',
+            Settings: 'settings',
           },
         },
         ProductDetails: 'product/:id',
       },
+    },
+    // Handle initial URL when app is opened from deep link
+    async getInitialURL() {
+      // Check if app was opened from a deep link
+      const url = await Linking.getInitialURL();
+      console.log('Initial URL from deep link:', url);
+      return url;
+    },
+    // Handle deep link subscriptions
+    subscribe(listener) {
+      const onReceiveURL = ({ url }: { url: string }) => {
+        console.log('Received deep link URL:', url);
+        listener(url);
+      };
+
+      // Listen for incoming links from deep linking
+      const subscription = Linking.addEventListener('url', onReceiveURL);
+
+      return () => {
+        subscription?.remove();
+      };
     },
   };
 
@@ -93,7 +117,9 @@ export const AppNavigator: React.FC = () => {
           },
         }}
       >
-        <StackNavigator />
+        <WebDeepLinkHandler>
+          <StackNavigator />
+        </WebDeepLinkHandler>
       </NavigationContainer>
     </>
   );

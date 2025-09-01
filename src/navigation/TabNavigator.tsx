@@ -6,6 +6,7 @@ import {
   HeartIcon, 
   Cog6ToothIcon 
 } from 'react-native-heroicons/outline';
+import { useTranslation } from 'react-i18next';
 import { MainTabParamList } from '../types';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
@@ -16,8 +17,39 @@ import { ListScreen, FavoritesScreen, SettingsScreen } from '../screens';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export const TabNavigator: React.FC = () => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
+
+  // Define tabs with RTL-aware ordering
+  const tabs: Array<{
+    name: keyof MainTabParamList;
+    component: React.ComponentType<any>;
+    label: string;
+    iconName: string;
+  }> = [
+    {
+      name: 'List',
+      component: ListScreen,
+      label: t('navigation.products'),
+      iconName: 'home',
+    },
+    {
+      name: 'Favorites',
+      component: FavoritesScreen,
+      label: t('navigation.favorites'),
+      iconName: 'heart',
+    },
+    {
+      name: 'Settings',
+      component: SettingsScreen,
+      label: t('navigation.settings'),
+      iconName: 'settings',
+    },
+  ];
+
+  // Reverse order for RTL
+  const orderedTabs = isRTL ? [...tabs].reverse() : tabs;
 
   return (
     <Tab.Navigator
@@ -43,51 +75,24 @@ export const TabNavigator: React.FC = () => {
         headerShown: false, // Remove default headers
       }}
     >
-      <Tab.Screen
-        name="List"
-        component={ListScreen}
-        options={{
-          tabBarLabel: 'Products',
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon 
-              iconName="home"
-              color={color} 
-              size={size} 
-              focused={focused}
-            />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="Favorites"
-        component={FavoritesScreen}
-        options={{
-          tabBarLabel: 'Favorites',
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon 
-              iconName="heart"
-              color={color} 
-              size={size} 
-              focused={focused}
-            />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="Settings"
-        component={SettingsScreen}
-        options={{
-          tabBarLabel: 'Settings',
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon 
-              iconName="settings"
-              color={color} 
-              size={size} 
-              focused={focused}
-            />
-          ),
-        }}
-      />
+      {orderedTabs.map((tab) => (
+        <Tab.Screen
+          key={tab.name}
+          name={tab.name}
+          component={tab.component}
+          options={{
+            tabBarLabel: tab.label,
+            tabBarIcon: ({ color, size, focused }) => (
+              <TabIcon 
+                iconName={tab.iconName}
+                color={color} 
+                size={size} 
+                focused={focused}
+              />
+            ),
+          }}
+        />
+      ))}
     </Tab.Navigator>
   );
 };

@@ -11,6 +11,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { RootStackParamList } from '../types/Navigation';
 import { 
   HeartIcon,
@@ -37,6 +38,7 @@ const isMobile = screenWidth < 768;
 type DetailsScreenRouteProp = RouteProp<RootStackParamList, 'ProductDetails'>;
 
 export const DetailsScreen: React.FC = () => {
+  const { t } = useTranslation();
   const route = useRoute<DetailsScreenRouteProp>();
   const navigation = useNavigation();
   const { colors: themeColors, isDark } = useTheme();
@@ -69,10 +71,10 @@ export const DetailsScreen: React.FC = () => {
         if (foundProduct) {
           setProduct(foundProduct);
         } else {
-          setError('Product not found');
+          setError(t('errors.productNotFound'));
         }
       } catch (err) {
-        setError('Failed to load product details');
+        setError(t('errors.productNotFoundMessage'));
         console.error('Error loading product:', err);
       } finally {
         setLoading(false);
@@ -82,7 +84,7 @@ export const DetailsScreen: React.FC = () => {
     if (productId) {
       loadProduct();
     }
-  }, [productId]);
+  }, [productId, t]);
 
   // Handle favorite toggle
   const handleFavoriteToggle = useCallback(async () => {
@@ -123,7 +125,7 @@ export const DetailsScreen: React.FC = () => {
         styles.container,
         { backgroundColor: themeColors.background }
       ]}>
-        <LoadingSpinner text="Loading product details..." />
+        <LoadingSpinner text={t('loading.loadingProductDetails')} />
       </SafeAreaView>
     );
   }
@@ -136,10 +138,10 @@ export const DetailsScreen: React.FC = () => {
         { backgroundColor: themeColors.background }
       ]}>
         <EmptyState
-          title="Product not found"
-          message={error || "The product you're looking for doesn't exist."}
+          title={t('errors.productNotFound')}
+          message={error || t('errors.productNotFoundMessage')}
           icon="error"
-          actionText="Go Back"
+          actionText={t('errors.goBack')}
           onAction={handleBack}
           showAction={true}
         />
@@ -180,7 +182,7 @@ export const DetailsScreen: React.FC = () => {
             style={styles.image}
             resizeMode="cover"
             accessible={true}
-            accessibilityLabel={`Image of ${product.name}`}
+            accessibilityLabel={t('accessibility.productImage', { name: product.name })}
           />
           
           {/* Price Badge */}
@@ -220,7 +222,7 @@ export const DetailsScreen: React.FC = () => {
               ))}
             </View>
             <Text style={[styles.ratingText, { color: themeColors.textSecondary }]}>
-              4.8 (128 reviews)
+              {t('product.rating')}
             </Text>
           </View>
 
@@ -233,7 +235,7 @@ export const DetailsScreen: React.FC = () => {
                 { textAlign: isRTL ? 'right' : 'left' }
               ]}
             >
-              Description
+              {t('products.description')}
             </Text>
             <Text
               style={[
@@ -255,24 +257,24 @@ export const DetailsScreen: React.FC = () => {
                 { textAlign: isRTL ? 'right' : 'left' }
               ]}
             >
-              Features
+              {t('products.features')}
             </Text>
             <View style={styles.featureItem}>
               <TruckIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
-                Free shipping on orders over $50
+                {t('product.freeShipping')}
               </Text>
             </View>
             <View style={styles.featureItem}>
               <ShieldCheckIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
-                1 year warranty included
+                {t('product.warranty')}
               </Text>
             </View>
             <View style={styles.featureItem}>
               <ArrowPathIcon size={20} color={themeColors.success} />
               <Text style={[styles.featureText, { color: themeColors.text }]}>
-                30-day return policy
+                {t('product.returnPolicy')}
               </Text>
             </View>
           </View>
@@ -289,7 +291,7 @@ export const DetailsScreen: React.FC = () => {
                 { textAlign: isRTL ? 'right' : 'left' }
               ]}
             >
-              Product ID
+              {t('products.productId')}
             </Text>
             <Text
               style={[
@@ -321,12 +323,12 @@ export const DetailsScreen: React.FC = () => {
           ]}
           onPress={handleAddToCart}
           accessible={true}
-          accessibilityLabel="Add to cart"
+          accessibilityLabel={t('accessibility.addToCartButton')}
           accessibilityRole="button"
           testID="add-to-cart-button"
         >
           <ShoppingBagIcon size={20} color="#FFFFFF" />
-          <Text style={styles.addToCartText}>Add to Cart</Text>
+          <Text style={styles.addToCartText}>{t('products.addToCart')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

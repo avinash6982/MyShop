@@ -1,8 +1,8 @@
 {
   "app": {
-    "title": "MyShop",
+    "title": "MiTienda",
     "subtitle": "Tu Destino de Compras",
-    "welcome": "Bienvenido a MyShop"
+    "welcome": "Bienvenido a MiTienda"
   },
   "theme": {
     "lightMode": "☀️ Modo Claro",
@@ -23,34 +23,136 @@
     "favorites": "Favoritos",
     "details": "Detalles",
     "back": "Atrás",
-    "home": "Inicio"
+    "home": "Inicio",
+    "settings": "Configuración"
   },
   "products": {
     "title": "Productos",
     "loading": "Cargando productos...",
     "empty": "No se encontraron productos",
-    "addToFavorites": "Añadir a Favoritos",
+    "addToFavorites": "Agregar a Favoritos",
     "removeFromFavorites": "Quitar de Favoritos",
     "viewDetails": "Ver Detalles",
     "price": "Precio",
-    "description": "Descripción"
+    "description": "Descripción",
+    "features": "Características",
+    "productId": "ID del Producto",
+    "addToCart": "Agregar al Carrito",
+    "shareProduct": "Compartir producto",
+    "viewFavorites": "Ver favoritos",
+    "notifications": "Notificaciones",
+    "goBack": "Atrás"
   },
   "favorites": {
     "title": "Favoritos",
     "empty": "Aún no hay productos favoritos",
-    "added": "Añadido a favoritos",
-    "removed": "Eliminado de favoritos"
+    "added": "Agregado a favoritos",
+    "removed": "Quitado de favoritos",
+    "loading": "Cargando favoritos...",
+    "clearAll": "Limpiar Todo",
+    "clearAllTitle": "Limpiar Todos los Favoritos",
+    "clearAllMessage": "¿Estás seguro de que quieres quitar todos los productos de tus favoritos?",
+    "cancel": "Cancelar",
+    "success": "Éxito",
+    "allCleared": "Todos los favoritos han sido limpiados.",
+    "error": "Error",
+    "failedToClear": "No se pudieron limpiar los favoritos. Por favor, inténtalo de nuevo.",
+    "failedToRefresh": "No se pudieron actualizar los favoritos. Por favor, inténtalo de nuevo.",
+    "browseProducts": "Explorar Productos",
+    "startAdding": "Comienza agregando productos a tus favoritos para verlos aquí. Toca el ícono del corazón en cualquier producto para agregarlo a tus favoritos."
   },
-  "accessibility": {
-    "themeToggle": "Alternar modo de tema",
-    "languageToggle": "Cambiar idioma",
-    "productCard": "Tarjeta de producto",
-    "favoriteButton": "Alternar favorito"
+  "search": {
+    "placeholder": "Buscar productos...",
+    "clearSearch": "Limpiar Búsqueda",
+    "searchProducts": "Buscar productos",
+    "clearSearchLabel": "Limpiar búsqueda"
+  },
+  "categories": {
+    "loading": "Cargando categorías...",
+    "all": "Todo",
+    "category": "categoría",
+    "products": "productos"
+  },
+  "loading": {
+    "loading": "Cargando...",
+    "loadingProducts": "Cargando productos...",
+    "loadingFavorites": "Cargando favoritos...",
+    "loadingProductDetails": "Cargando detalles del producto...",
+    "loadingCategories": "Cargando categorías...",
+    "loadingIndicator": "Indicador de carga"
   },
   "errors": {
     "general": "Algo salió mal",
     "network": "Error de red",
     "loading": "Error al cargar",
-    "retry": "Reintentar"
+    "retry": "Intentar de Nuevo",
+    "productNotFound": "Producto no encontrado",
+    "productNotFoundMessage": "El producto que buscas no existe.",
+    "failedToLoadProducts": "No se pudieron cargar los productos. Por favor, verifica tu conexión e inténtalo de nuevo.",
+    "failedToLoadFavorites": "No se pudieron cargar tus favoritos. Por favor, verifica tu conexión e inténtalo de nuevo.",
+    "noProductsFound": "No se encontraron productos",
+    "noProductsInCategory": "No hay productos en la categoría",
+    "noProductsAvailable": "No hay productos disponibles",
+    "noProductsMatch": "No hay productos que coincidan con tu búsqueda de \"{{query}}\". Intenta ajustar los términos de búsqueda.",
+    "noProductsInCategoryMessage": "No se encontraron productos en la categoría \"{{category}}\". Intenta seleccionar una categoría diferente.",
+    "noProductsAvailableMessage": "No hay productos disponibles en este momento. Por favor, vuelve a revisar más tarde.",
+    "goBack": "Atrás",
+    "showAll": "Mostrar Todo"
+  },
+  "accessibility": {
+    "themeToggle": "Alternar modo de tema",
+    "languageToggle": "Cambiar idioma",
+    "productCard": "Producto: {{name}}, Precio: {{price}}",
+    "productImage": "Imagen de {{name}}",
+    "favoriteButton": "Alternar favorito",
+    "backButton": "Atrás",
+    "shareButton": "Compartir producto",
+    "searchInput": "Buscar productos",
+    "searchClearButton": "Limpiar búsqueda",
+    "categoryChip": "categoría {{name}} con {{count}} productos",
+    "languageOption": "Seleccionar idioma {{name}}",
+    "clearAllFavorites": "Limpiar todos los favoritos",
+    "addToCartButton": "Agregar al carrito",
+    "settingItem": "{{title}}",
+    "currentLanguage": "Idioma actual: {{language}}",
+    "viewFavorites": "Ver favoritos"
+  },
+  "settings": {
+    "languageAndRegion": "Idioma y Región",
+    "language": "Idioma",
+    "chooseLanguage": "Elige tu idioma preferido",
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "darkModeEnabled": "Modo oscuro habilitado",
+    "lightModeEnabled": "Modo claro habilitado",
+    "appInformation": "Información de la App",
+    "aboutMyShop": "Acerca de MiTienda",
+    "version": "Versión 1.0.0 • Build 1",
+    "rateApp": "Calificar App",
+    "shareFeedback": "Compartir tu opinión",
+    "support": "Soporte",
+    "getHelp": "Obtener ayuda y contactarnos",
+    "features": "Características",
+    "shoppingCart": "Carrito de Compras",
+    "manageCart": "Gestionar elementos del carrito",
+    "favorites": "Favoritos",
+    "viewSaved": "Ver elementos guardados"
+  },
+  "product": {
+    "rating": "4.8 (128 reseñas)",
+    "reviews": "(24 reseñas)",
+    "freeShipping": "Envío gratis en pedidos superiores a $50",
+    "warranty": "Garantía de 1 año incluida",
+    "returnPolicy": "Política de devolución de 30 días",
+    "star": "★"
+  },
+  "common": {
+    "favorite": "favorito",
+    "favorites": "favoritos",
+    "tryAgain": "Intentar de Nuevo",
+    "checkConnection": "Por favor, verifica tu conexión e inténtalo de nuevo.",
+    "checkBackLater": "Por favor, vuelve a revisar más tarde.",
+    "adjustSearchTerms": "Intenta ajustar los términos de búsqueda.",
+    "selectDifferentCategory": "Intenta seleccionar una categoría diferente."
   }
 }

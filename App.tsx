@@ -18,7 +18,7 @@ function App() {
           <ReduxInitializer />
           <LanguageProvider>
             <ThemeProvider>
-            <AppNavigator />
+              <AppNavigator />
             </ThemeProvider>
           </LanguageProvider>
         </Provider>

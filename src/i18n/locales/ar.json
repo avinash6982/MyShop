@@ -1,13 +1,13 @@
 {
   "app": {
-    "title": "ماي شوب",
+    "title": "متجري",
     "subtitle": "وجهتك للتسوق",
-    "welcome": "مرحباً بك في ماي شوب"
+    "welcome": "مرحباً بك في متجري"
   },
   "theme": {
-    "lightMode": "☀️ الوضع الفاتح",
-    "darkMode": "🌙 الوضع الداكن",
-    "switchTo": "التبديل إلى وضع {{mode}}"
+    "lightMode": "☀️ الوضع النهاري",
+    "darkMode": "🌙 الوضع الليلي",
+    "switchTo": "التبديل إلى الوضع {{mode}}"
   },
   "language": {
     "current": "اللغة",
@@ -23,34 +23,136 @@
     "favorites": "المفضلة",
     "details": "التفاصيل",
     "back": "رجوع",
-    "home": "الرئيسية"
+    "home": "الرئيسية",
+    "settings": "الإعدادات"
   },
   "products": {
     "title": "المنتجات",
     "loading": "جاري تحميل المنتجات...",
     "empty": "لم يتم العثور على منتجات",
-    "addToFavorites": "إضافة إلى المفضلة",
+    "addToFavorites": "أضف إلى المفضلة",
     "removeFromFavorites": "إزالة من المفضلة",
     "viewDetails": "عرض التفاصيل",
     "price": "السعر",
-    "description": "الوصف"
+    "description": "الوصف",
+    "features": "المميزات",
+    "productId": "معرف المنتج",
+    "addToCart": "أضف إلى السلة",
+    "shareProduct": "مشاركة المنتج",
+    "viewFavorites": "عرض المفضلة",
+    "notifications": "الإشعارات",
+    "goBack": "رجوع"
   },
   "favorites": {
     "title": "المفضلة",
     "empty": "لا توجد منتجات مفضلة بعد",
     "added": "تمت الإضافة إلى المفضلة",
-    "removed": "تمت الإزالة من المفضلة"
+    "removed": "تمت الإزالة من المفضلة",
+    "loading": "جاري تحميل المفضلة...",
+    "clearAll": "مسح الكل",
+    "clearAllTitle": "مسح كل المفضلة",
+    "clearAllMessage": "هل أنت متأكد من أنك تريد إزالة جميع المنتجات من المفضلة؟",
+    "cancel": "إلغاء",
+    "success": "تم بنجاح",
+    "allCleared": "تم مسح جميع المفضلة.",
+    "error": "خطأ",
+    "failedToClear": "فشل في مسح المفضلة. يرجى المحاولة مرة أخرى.",
+    "failedToRefresh": "فشل في تحديث المفضلة. يرجى المحاولة مرة أخرى.",
+    "browseProducts": "تصفح المنتجات",
+    "startAdding": "ابدأ بإضافة المنتجات إلى المفضلة لرؤيتها هنا. اضغط على أيقونة القلب على أي منتج لإضافته إلى المفضلة."
   },
-  "accessibility": {
-    "themeToggle": "تبديل وضع المظهر",
-    "languageToggle": "تغيير اللغة",
-    "productCard": "بطاقة المنتج",
-    "favoriteButton": "تبديل المفضلة"
+  "search": {
+    "placeholder": "البحث في المنتجات...",
+    "clearSearch": "مسح البحث",
+    "searchProducts": "البحث في المنتجات",
+    "clearSearchLabel": "مسح البحث"
+  },
+  "categories": {
+    "loading": "جاري تحميل الفئات...",
+    "all": "الكل",
+    "category": "فئة",
+    "products": "منتجات"
+  },
+  "loading": {
+    "loading": "جاري التحميل...",
+    "loadingProducts": "جاري تحميل المنتجات...",
+    "loadingFavorites": "جاري تحميل المفضلة...",
+    "loadingProductDetails": "جاري تحميل تفاصيل المنتج...",
+    "loadingCategories": "جاري تحميل الفئات...",
+    "loadingIndicator": "مؤشر التحميل"
   },
   "errors": {
     "general": "حدث خطأ ما",
     "network": "خطأ في الشبكة",
     "loading": "فشل في التحميل",
-    "retry": "إعادة المحاولة"
+    "retry": "حاول مرة أخرى",
+    "productNotFound": "المنتج غير موجود",
+    "productNotFoundMessage": "المنتج الذي تبحث عنه غير موجود.",
+    "failedToLoadProducts": "فشل في تحميل المنتجات. يرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+    "failedToLoadFavorites": "فشل في تحميل المفضلة. يرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+    "noProductsFound": "لم يتم العثور على منتجات",
+    "noProductsInCategory": "لا توجد منتجات في الفئة",
+    "noProductsAvailable": "لا توجد منتجات متاحة",
+    "noProductsMatch": "لا توجد منتجات تطابق بحثك عن \"{{query}}\". حاول تعديل مصطلحات البحث.",
+    "noProductsInCategoryMessage": "لم يتم العثور على منتجات في فئة \"{{category}}\". حاول اختيار فئة مختلفة.",
+    "noProductsAvailableMessage": "لا توجد منتجات متاحة في الوقت الحالي. يرجى التحقق لاحقاً.",
+    "goBack": "رجوع",
+    "showAll": "عرض الكل"
+  },
+  "accessibility": {
+    "themeToggle": "تبديل وضع المظهر",
+    "languageToggle": "تغيير اللغة",
+    "productCard": "المنتج: {{name}}، السعر: {{price}}",
+    "productImage": "صورة {{name}}",
+    "favoriteButton": "تبديل المفضلة",
+    "backButton": "رجوع",
+    "shareButton": "مشاركة المنتج",
+    "searchInput": "البحث في المنتجات",
+    "searchClearButton": "مسح البحث",
+    "categoryChip": "فئة {{name}} تحتوي على {{count}} منتج",
+    "languageOption": "اختر لغة {{name}}",
+    "clearAllFavorites": "مسح كل المفضلة",
+    "addToCartButton": "أضف إلى السلة",
+    "settingItem": "{{title}}",
+    "currentLanguage": "اللغة الحالية: {{language}}",
+    "viewFavorites": "عرض المفضلة"
+  },
+  "settings": {
+    "languageAndRegion": "اللغة والمنطقة",
+    "language": "اللغة",
+    "chooseLanguage": "اختر لغتك المفضلة",
+    "appearance": "المظهر",
+    "theme": "المظهر",
+    "darkModeEnabled": "الوضع الليلي مفعل",
+    "lightModeEnabled": "الوضع النهاري مفعل",
+    "appInformation": "معلومات التطبيق",
+    "aboutMyShop": "حول متجري",
+    "version": "الإصدار 1.0.0 • البناء 1",
+    "rateApp": "قيّم التطبيق",
+    "shareFeedback": "شارك ملاحظاتك",
+    "support": "الدعم",
+    "getHelp": "احصل على المساعدة واتصل بنا",
+    "features": "المميزات",
+    "shoppingCart": "سلة التسوق",
+    "manageCart": "إدارة عناصر السلة",
+    "favorites": "المفضلة",
+    "viewSaved": "عرض العناصر المحفوظة"
+  },
+  "product": {
+    "rating": "4.8 (128 تقييم)",
+    "reviews": "(24 تقييم)",
+    "freeShipping": "شحن مجاني للطلبات أكثر من 50$",
+    "warranty": "ضمان لمدة سنة واحدة",
+    "returnPolicy": "سياسة إرجاع لمدة 30 يوم",
+    "star": "★"
+  },
+  "common": {
+    "favorite": "مفضل",
+    "favorites": "مفضلة",
+    "tryAgain": "حاول مرة أخرى",
+    "checkConnection": "يرجى التحقق من الاتصال والمحاولة مرة أخرى.",
+    "checkBackLater": "يرجى التحقق لاحقاً.",
+    "adjustSearchTerms": "حاول تعديل مصطلحات البحث.",
+    "selectDifferentCategory": "حاول اختيار فئة مختلفة."
   }
 }

@@ -10,6 +10,7 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { HeartIcon } from 'react-native-heroicons/outline';
 import { HeartIcon as HeartSolidIcon } from 'react-native-heroicons/solid';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { Product } from '../types';
@@ -33,6 +34,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
   isFavorited = false,
   showFavoriteButton = true,
 }) => {
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
@@ -65,7 +67,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
       onPress={handlePress}
       activeOpacity={0.9}
       accessible={true}
-      accessibilityLabel={`Product: ${product.name}, Price: ${formatPrice(product.price)}`}
+      accessibilityLabel={t('accessibility.productCard', { name: product.name, price: formatPrice(product.price) })}
       accessibilityRole="button"
       testID={`product-card-${product.id}`}
     >
@@ -76,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
           style={styles.image}
           resizeMode="cover"
           accessible={true}
-          accessibilityLabel={`Image of ${product.name}`}
+          accessibilityLabel={t('accessibility.productImage', { name: product.name })}
         />
         
         {/* Favorite Button - RTL-aware positioning */}
@@ -96,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
             ]}
             onPress={handleFavoriteToggle}
             accessible={true}
-            accessibilityLabel={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+            accessibilityLabel={isFavorited ? t('products.removeFromFavorites') : t('products.addToFavorites')}
             accessibilityRole="button"
             testID={`favorite-button-${product.id}`}
           >
@@ -169,12 +171,12 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
                   marginLeft: isRTL ? 2 : 0,
                 }
               ]}>
-                ★
+                {t('product.star')}
               </Text>
             ))}
           </View>
           <Text style={[styles.reviewCount, { color: secondaryTextColor }]}>
-            (24 reviews)
+            {t('product.reviews')}
           </Text>
         </View>
       </View>

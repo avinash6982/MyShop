@@ -6,10 +6,12 @@ import {
   BellIcon, 
   SparklesIcon,
   ArrowLeftIcon,
+  ArrowRightIcon,
   ShareIcon
 } from 'react-native-heroicons/outline';
 import { HeartIcon as HeartSolidIcon } from 'react-native-heroicons/solid';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, shadows } from '../styles';
@@ -44,6 +46,7 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
   isProductFavorited = false,
   onProductFavoriteToggle,
 }) => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
   
@@ -57,16 +60,26 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
     if (showBackButton) {
       // Show back button for ProductDetails screen
       return (
-        <View style={styles.headerLeft}>
+        <View style={[
+          styles.headerLeft,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
           <TouchableOpacity
-            style={styles.backButton}
+            style={[
+              styles.backButton,
+              rtlStyle.marginHorizontal(0, spacing.sm)
+            ]}
             onPress={onBackPress}
             accessible={true}
-            accessibilityLabel="Go back"
+            accessibilityLabel={t('accessibility.backButton')}
             accessibilityRole="button"
             testID="back-button"
           >
-            <ArrowLeftIcon size={20} color={themeColors.text} />
+            {isRTL ? (
+              <ArrowRightIcon size={20} color={themeColors.text} />
+            ) : (
+              <ArrowLeftIcon size={20} color={themeColors.text} />
+            )}
           </TouchableOpacity>
           {customTitle && (
             <Text style={[
@@ -81,7 +94,10 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
     } else if (screenName === 'Products') {
       // Show MyShop branding for Products screen
       return (
-        <View style={styles.headerLeft}>
+        <View style={[
+          styles.headerLeft,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
           <View style={[
             styles.logoContainer,
             { backgroundColor: themeColors.primary + '20' }
@@ -99,7 +115,7 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
               styles.headerTitle,
               { color: themeColors.text }
             ]}>
-              MyShop
+              {t('app.title')}
             </Text>
           </View>
         </View>
@@ -107,12 +123,15 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
     } else {
       // Show page name for other screens
       return (
-        <View style={styles.headerLeft}>
+        <View style={[
+          styles.headerLeft,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
           <Text style={[
             styles.pageTitle,
             { color: themeColors.text }
           ]}>
-            {screenName}
+            {t(`navigation.${screenName.toLowerCase()}`)}
           </Text>
         </View>
       );
@@ -123,13 +142,19 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
     if (screenName === 'ProductDetails') {
       // Show share and favorite buttons for ProductDetails
       return (
-        <View style={styles.headerRight}>
+        <View style={[
+          styles.headerRight,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
           {showShareButton && (
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[
+                styles.iconButton,
+                rtlStyle.marginHorizontal(0, spacing.xs)
+              ]}
               onPress={onSharePress}
               accessible={true}
-              accessibilityLabel="Share product"
+              accessibilityLabel={t('accessibility.shareButton')}
               accessibilityRole="button"
               testID="share-button"
             >
@@ -139,10 +164,13 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
           
           {onProductFavoriteToggle && (
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[
+                styles.iconButton,
+                rtlStyle.marginHorizontal(0, spacing.xs)
+              ]}
               onPress={onProductFavoriteToggle}
               accessible={true}
-              accessibilityLabel={isProductFavorited ? 'Remove from favorites' : 'Add to favorites'}
+              accessibilityLabel={isProductFavorited ? t('products.removeFromFavorites') : t('products.addToFavorites')}
               accessibilityRole="button"
               testID="details-favorite-button"
             >
@@ -158,12 +186,18 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
     } else {
       // Show standard buttons for other screens
       return (
-        <View style={styles.headerRight}>
+        <View style={[
+          styles.headerRight,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
           <TouchableOpacity
-            style={styles.iconButton}
+            style={[
+              styles.iconButton,
+              rtlStyle.marginHorizontal(0, spacing.xs)
+            ]}
             onPress={onFavoritesPress}
             accessible={true}
-            accessibilityLabel="View favorites"
+            accessibilityLabel={t('accessibility.viewFavorites')}
             accessibilityRole="button"
             testID="favorites-button"
           >
@@ -174,7 +208,10 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
             {displayFavoritesCount > 0 && (
               <View style={[
                 styles.badge,
-                { backgroundColor: themeColors.primary }
+                { 
+                  backgroundColor: themeColors.primary,
+                  [isRTL ? 'left' : 'right']: 0,
+                }
               ]}>
                 <Text style={styles.badgeText}>
                   {displayFavoritesCount > 99 ? '99+' : displayFavoritesCount}
@@ -184,10 +221,13 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
           </TouchableOpacity>
           
           <TouchableOpacity
-            style={styles.iconButton}
+            style={[
+              styles.iconButton,
+              rtlStyle.marginHorizontal(0, spacing.xs)
+            ]}
             onPress={onNotificationPress}
             accessible={true}
-            accessibilityLabel="Notifications"
+            accessibilityLabel={t('products.notifications')}
             accessibilityRole="button"
             testID="notifications-button"
           >
@@ -211,7 +251,10 @@ export const CustomAppBar: React.FC<CustomAppBarProps> = ({
       },
       isDark ? shadows.dark.small : shadows.light.small,
     ]}>
-      <View style={styles.headerContent}>
+      <View style={[
+        styles.headerContent,
+        { flexDirection: isRTL ? 'row-reverse' : 'row' }
+      ]}>
         {renderLeftSection()}
         {renderRightSection()}
       </View>
@@ -228,7 +271,6 @@ const styles = StyleSheet.create({
   headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     height: '100%', // Fill the header height
   },
@@ -286,7 +328,6 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: 0,
-    right: 0,
     minWidth: 16,
     height: 16,
     borderRadius: 8,

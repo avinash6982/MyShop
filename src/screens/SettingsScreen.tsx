@@ -18,11 +18,13 @@ import {
   ShoppingBagIcon,
   HeartIcon
 } from 'react-native-heroicons/outline';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, borderRadius, shadows } from '../styles';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { CustomAppBar } from '../components/CustomAppBar';
+import { rtlStyle } from '../utils/rtl';
 
 interface LanguageOption {
   code: string;
@@ -33,14 +35,12 @@ interface LanguageOption {
 const languages: LanguageOption[] = [
   { code: 'en', name: 'English', nativeName: 'English' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
-  { code: 'he', name: 'Hebrew', nativeName: 'עברית' },
-  { code: 'fa', name: 'Persian', nativeName: 'فارسی' },
-  { code: 'ur', name: 'Urdu', nativeName: 'اردو' },
   { code: 'es', name: 'Spanish', nativeName: 'Español' },
   { code: 'fr', name: 'French', nativeName: 'Français' },
 ];
 
 export const SettingsScreen: React.FC = () => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark, toggleTheme } = useTheme();
   const { currentLanguage, changeLanguage, isRTL } = useLanguage();
 
@@ -62,35 +62,62 @@ export const SettingsScreen: React.FC = () => {
         {
           backgroundColor: themeColors.surface,
           borderBottomColor: themeColors.border,
+          flexDirection: isRTL ? 'row-reverse' : 'row',
         },
       ]}
       onPress={onPress}
       disabled={!onPress}
       accessible={true}
-      accessibilityLabel={title}
+      accessibilityLabel={t('accessibility.settingItem', { title })}
       accessibilityRole="button"
       activeOpacity={0.7}
     >
-      <View style={styles.settingItemLeft}>
+      {/* Right side in RTL, Left side in LTR */}
+      <View style={[
+        styles.settingItemLeft,
+        { flexDirection: isRTL ? 'row-reverse' : 'row' }
+      ]}>
         <View style={[
           styles.iconContainer,
-          { backgroundColor: themeColors.primary + '20' }
+          { 
+            backgroundColor: themeColors.primary + '20',
+            ...rtlStyle.marginHorizontal(0, spacing.md),
+          }
         ]}>
           {icon}
         </View>
-        <View style={styles.settingText}>
-          <Text style={[styles.settingTitle, { color: themeColors.text }]}>
+        <View style={[
+          styles.settingText,
+          { alignItems: isRTL ? 'flex-end' : 'flex-start' }
+        ]}>
+          <Text style={[
+            styles.settingTitle, 
+            { 
+              color: themeColors.text,
+              textAlign: isRTL ? 'right' : 'left'
+            }
+          ]}>
             {title}
           </Text>
           {subtitle && (
-            <Text style={[styles.settingSubtitle, { color: themeColors.textSecondary }]}>
+            <Text style={[
+              styles.settingSubtitle, 
+              { 
+                color: themeColors.textSecondary,
+                textAlign: isRTL ? 'right' : 'left'
+              }
+            ]}>
               {subtitle}
             </Text>
           )}
         </View>
       </View>
       
-      <View style={styles.settingItemRight}>
+      {/* Left side in RTL, Right side in LTR */}
+      <View style={[
+        styles.settingItemRight,
+        { flexDirection: isRTL ? 'row-reverse' : 'row' }
+      ]}>
         {rightElement}
         {showChevron && onPress && (
           <Cog6ToothIcon 
@@ -117,21 +144,33 @@ export const SettingsScreen: React.FC = () => {
         ]}
         onPress={() => handleLanguageSelect(language.code)}
         accessible={true}
-        accessibilityLabel={`Select ${language.name} language`}
+        accessibilityLabel={t('accessibility.languageOption', { name: language.name })}
         accessibilityRole="button"
         activeOpacity={0.7}
       >
-        <View style={styles.languageInfo}>
-          <View style={styles.languageText}>
+        <View style={[
+          styles.languageInfo,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
+          <View style={[
+            styles.languageText,
+            { alignItems: isRTL ? 'flex-end' : 'flex-start' }
+          ]}>
             <Text style={[
               styles.languageName,
-              { color: themeColors.text }
+              { 
+                color: themeColors.text,
+                textAlign: isRTL ? 'right' : 'left'
+              }
             ]}>
               {language.nativeName}
             </Text>
             <Text style={[
               styles.languageEnglishName,
-              { color: themeColors.textSecondary }
+              { 
+                color: themeColors.textSecondary,
+                textAlign: isRTL ? 'right' : 'left'
+              }
             ]}>
               {language.name}
             </Text>
@@ -170,8 +209,14 @@ export const SettingsScreen: React.FC = () => {
       >
         {/* Language Section */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: themeColors.text }]}>
-            Language & Region
+          <Text style={[
+            styles.sectionTitle, 
+            { 
+              color: themeColors.text,
+              textAlign: isRTL ? 'right' : 'left'
+            }
+          ]}>
+            {t('settings.languageAndRegion')}
           </Text>
           <View style={[
             styles.sectionContent,
@@ -183,10 +228,17 @@ export const SettingsScreen: React.FC = () => {
           ]}>
             {renderSettingItem(
               <GlobeAltIcon size={20} color={themeColors.primary} />,
-              'Language',
-              'Choose your preferred language',
+              t('settings.language'),
+              t('settings.chooseLanguage'),
               undefined,
-              <Text style={[styles.currentLanguage, { color: themeColors.primary }]}>
+              <Text style={[
+                styles.currentLanguage, 
+                { 
+                  color: themeColors.primary,
+                  ...rtlStyle.marginHorizontal(spacing.sm, 0),
+                  textAlign: isRTL ? 'right' : 'left'
+                }
+              ]}>
                 {languages.find(l => l.code === currentLanguage)?.nativeName}
               </Text>,
               false
@@ -207,8 +259,14 @@ export const SettingsScreen: React.FC = () => {
 
         {/* Appearance Section */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: themeColors.text }]}>
-            Appearance
+          <Text style={[
+            styles.sectionTitle, 
+            { 
+              color: themeColors.text,
+              textAlign: isRTL ? 'right' : 'left'
+            }
+          ]}>
+            {t('settings.appearance')}
           </Text>
           <View style={[
             styles.sectionContent,
@@ -220,8 +278,8 @@ export const SettingsScreen: React.FC = () => {
           ]}>
             {renderSettingItem(
               isDark ? <MoonIcon size={20} color={themeColors.primary} /> : <SunIcon size={20} color={themeColors.primary} />,
-              'Theme',
-              isDark ? 'Dark mode enabled' : 'Light mode enabled',
+              t('settings.theme'),
+              isDark ? t('settings.darkModeEnabled') : t('settings.lightModeEnabled'),
               undefined,
               <ThemeToggle size="small" />,
               false
@@ -231,8 +289,14 @@ export const SettingsScreen: React.FC = () => {
 
         {/* App Info Section */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: themeColors.text }]}>
-            App Information
+          <Text style={[
+            styles.sectionTitle, 
+            { 
+              color: themeColors.text,
+              textAlign: isRTL ? 'right' : 'left'
+            }
+          ]}>
+            {t('settings.appInformation')}
           </Text>
           <View style={[
             styles.sectionContent,
@@ -244,8 +308,8 @@ export const SettingsScreen: React.FC = () => {
           ]}>
             {renderSettingItem(
               <InformationCircleIcon size={20} color={themeColors.primary} />,
-              'About MyShop',
-              'Version 1.0.0 • Build 1',
+              t('settings.aboutMyShop'),
+              t('settings.version'),
               () => console.log('About pressed'),
               undefined,
               true
@@ -253,8 +317,8 @@ export const SettingsScreen: React.FC = () => {
             
             {renderSettingItem(
               <StarIcon size={20} color={themeColors.primary} />,
-              'Rate App',
-              'Share your feedback',
+              t('settings.rateApp'),
+              t('settings.shareFeedback'),
               () => console.log('Rate pressed'),
               undefined,
               true
@@ -262,8 +326,8 @@ export const SettingsScreen: React.FC = () => {
             
             {renderSettingItem(
               <QuestionMarkCircleIcon size={20} color={themeColors.primary} />,
-              'Support',
-              'Get help and contact us',
+              t('settings.support'),
+              t('settings.getHelp'),
               () => console.log('Support pressed'),
               undefined,
               true
@@ -273,8 +337,14 @@ export const SettingsScreen: React.FC = () => {
 
         {/* Features Section */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: themeColors.text }]}>
-            Features
+          <Text style={[
+            styles.sectionTitle, 
+            { 
+              color: themeColors.text,
+              textAlign: isRTL ? 'right' : 'left'
+            }
+          ]}>
+            {t('settings.features')}
           </Text>
           <View style={[
             styles.sectionContent,
@@ -286,8 +356,8 @@ export const SettingsScreen: React.FC = () => {
           ]}>
             {renderSettingItem(
               <ShoppingBagIcon size={20} color={themeColors.primary} />,
-              'Shopping Cart',
-              'Manage your cart items',
+              t('settings.shoppingCart'),
+              t('settings.manageCart'),
               () => console.log('Cart pressed'),
               undefined,
               true
@@ -295,8 +365,8 @@ export const SettingsScreen: React.FC = () => {
             
             {renderSettingItem(
               <HeartIcon size={20} color={themeColors.primary} />,
-              'Favorites',
-              'View your saved items',
+              t('settings.favorites'),
+              t('settings.viewSaved'),
               () => console.log('Favorites pressed'),
               undefined,
               true
@@ -336,7 +406,6 @@ const styles = StyleSheet.create({
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
@@ -370,6 +439,7 @@ const styles = StyleSheet.create({
   settingItemRight: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginLeft: spacing.md,
   },
   currentLanguage: {
     fontSize: typography.body.fontSize,
@@ -386,7 +456,6 @@ const styles = StyleSheet.create({
   languageOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     borderBottomWidth: 1,

@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, TouchableOpacity, StyleSheet, Animated } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
+import { useLanguage } from '../hooks';
 import { spacing, borderRadius, shadows } from '../styles';
 import { SimpleIcon } from './SimpleIcons';
 
@@ -13,7 +15,9 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   size = 'medium',
   showLabel = false,
 }) => {
+  const { t } = useTranslation();
   const { colors: themeColors, isDark, toggleTheme } = useTheme();
+  const { isRTL } = useLanguage();
 
   const getSize = () => {
     switch (size) {
@@ -47,12 +51,17 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       ]}
       onPress={handlePress}
       accessible={true}
-      accessibilityLabel={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      accessibilityLabel={t('accessibility.themeToggle')}
       accessibilityRole="button"
       testID="theme-toggle"
       activeOpacity={0.8}
     >
-      <View style={styles.iconContainer}>
+      <View style={[
+        styles.iconContainer,
+        { 
+          transform: [{ scaleX: isRTL ? -1 : 1 }] // Flip horizontally for RTL
+        }
+      ]}>
         {isDark ? (
           <SimpleIcon 
             name="sun"

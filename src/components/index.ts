@@ -1,5 +1,4 @@
 // Components will be exported here as they are created
-export { AppHeader } from './AppHeader';
 export { CustomAppBar } from './CustomAppBar';
 export { CategoryFilter } from './CategoryFilter';
 export { Counter } from './Counter';
@@ -16,3 +15,4 @@ export { SimpleIcon } from './SimpleIcons';
 export { ThemeToggle } from './ThemeToggle';
 export { ProductSkeleton } from './ProductSkeleton';
 export { ProductGridSkeleton } from './ProductGridSkeleton';
+export { WebDeepLinkHandler } from './WebDeepLinkHandler';

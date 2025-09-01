@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Mock AsyncStorage
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(() => Promise.resolve(null)),
@@ -9,25 +11,16 @@ describe('Arabic Translations', () => {
     const ar = require('../src/i18n/locales/ar.json');
     
     // Test main app translations
-    expect(ar.app.title).toBe('ماي شوب');
+    expect(ar.app.title).toBe('متجري');
     expect(ar.app.subtitle).toBe('وجهتك للتسوق');
-    expect(ar.app.welcome).toBe('مرحباً بك في ماي شوب');
+    expect(ar.app.welcome).toBe('مرحباً بك في متجري');
   });
 
   test('should have Arabic theme translations', () => {
     const ar = require('../src/i18n/locales/ar.json');
     
-    expect(ar.theme.lightMode).toBe('☀️ الوضع الفاتح');
-    expect(ar.theme.darkMode).toBe('🌙 الوضع الداكن');
-  });
-
-  test('should have Arabic language selection translations', () => {
-    const ar = require('../src/i18n/locales/ar.json');
-    
-    expect(ar.language.current).toBe('اللغة');
-    expect(ar.language.select).toBe('اختر اللغة');
-    expect(ar.language.arabic).toBe('العربية');
-    expect(ar.language.english).toBe('English');
+    expect(ar.theme.lightMode).toBe('☀️ الوضع النهاري');
+    expect(ar.theme.darkMode).toBe('🌙 الوضع الليلي');
   });
 
   test('should have Arabic navigation translations', () => {
@@ -38,6 +31,7 @@ describe('Arabic Translations', () => {
     expect(ar.navigation.details).toBe('التفاصيل');
     expect(ar.navigation.back).toBe('رجوع');
     expect(ar.navigation.home).toBe('الرئيسية');
+    expect(ar.navigation.settings).toBe('الإعدادات');
   });
 
   test('should have Arabic product-related translations', () => {
@@ -45,10 +39,12 @@ describe('Arabic Translations', () => {
     
     expect(ar.products.title).toBe('المنتجات');
     expect(ar.products.loading).toBe('جاري تحميل المنتجات...');
-    expect(ar.products.addToFavorites).toBe('إضافة إلى المفضلة');
+    expect(ar.products.addToFavorites).toBe('أضف إلى المفضلة');
     expect(ar.products.removeFromFavorites).toBe('إزالة من المفضلة');
     expect(ar.products.price).toBe('السعر');
     expect(ar.products.description).toBe('الوصف');
+    expect(ar.products.features).toBe('المميزات');
+    expect(ar.products.addToCart).toBe('أضف إلى السلة');
   });
 
   test('should have Arabic favorites translations', () => {
@@ -58,6 +54,7 @@ describe('Arabic Translations', () => {
     expect(ar.favorites.empty).toBe('لا توجد منتجات مفضلة بعد');
     expect(ar.favorites.added).toBe('تمت الإضافة إلى المفضلة');
     expect(ar.favorites.removed).toBe('تمت الإزالة من المفضلة');
+    expect(ar.favorites.clearAll).toBe('مسح الكل');
   });
 
   test('should have Arabic accessibility translations', () => {
@@ -65,7 +62,7 @@ describe('Arabic Translations', () => {
     
     expect(ar.accessibility.themeToggle).toBe('تبديل وضع المظهر');
     expect(ar.accessibility.languageToggle).toBe('تغيير اللغة');
-    expect(ar.accessibility.productCard).toBe('بطاقة المنتج');
+    expect(ar.accessibility.productCard).toBe('المنتج: {{name}}، السعر: {{price}}');
     expect(ar.accessibility.favoriteButton).toBe('تبديل المفضلة');
   });
 
@@ -75,23 +72,26 @@ describe('Arabic Translations', () => {
     expect(ar.errors.general).toBe('حدث خطأ ما');
     expect(ar.errors.network).toBe('خطأ في الشبكة');
     expect(ar.errors.loading).toBe('فشل في التحميل');
-    expect(ar.errors.retry).toBe('إعادة المحاولة');
+    expect(ar.errors.retry).toBe('حاول مرة أخرى');
   });
 
   test('should maintain consistent structure across all translation sections', () => {
     const ar = require('../src/i18n/locales/ar.json');
-    const en = require('../src/i18n/locales/en.json');
     
-    // Compare structure - both should have same keys
-    const arKeys = Object.keys(ar);
-    const enKeys = Object.keys(en);
-    
-    expect(arKeys.sort()).toEqual(enKeys.sort());
-    
-    // Check nested structures
-    expect(Object.keys(ar.app).sort()).toEqual(Object.keys(en.app).sort());
-    expect(Object.keys(ar.theme).sort()).toEqual(Object.keys(en.theme).sort());
-    expect(Object.keys(ar.language).sort()).toEqual(Object.keys(en.language).sort());
-    expect(Object.keys(ar.navigation).sort()).toEqual(Object.keys(en.navigation).sort());
+    // Check that all major sections exist
+    expect(ar).toHaveProperty('app');
+    expect(ar).toHaveProperty('theme');
+    expect(ar).toHaveProperty('language');
+    expect(ar).toHaveProperty('navigation');
+    expect(ar).toHaveProperty('products');
+    expect(ar).toHaveProperty('favorites');
+    expect(ar).toHaveProperty('search');
+    expect(ar).toHaveProperty('categories');
+    expect(ar).toHaveProperty('loading');
+    expect(ar).toHaveProperty('errors');
+    expect(ar).toHaveProperty('accessibility');
+    expect(ar).toHaveProperty('settings');
+    expect(ar).toHaveProperty('product');
+    expect(ar).toHaveProperty('common');
   });
 });

@@ -75,7 +75,7 @@ export const LanguageSwitch: React.FC<LanguageSwitchProps> = ({
       onPress={handlePress}
       activeOpacity={0.7}
       accessible={true}
-      accessibilityLabel={`Current language: ${currentLanguageInfo?.nativeName || currentLanguage}`}
+      accessibilityLabel={t('accessibility.currentLanguage', { language: currentLanguageInfo?.nativeName || currentLanguage })}
       accessibilityRole="button"
       testID="language-switch-button"
     >

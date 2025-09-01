@@ -1,13 +1,13 @@
 {
   "app": {
-    "title": "MyShop",
+    "title": "MaBoutique",
     "subtitle": "Votre Destination Shopping",
-    "welcome": "Bienvenue chez MyShop"
+    "welcome": "Bienvenue sur MaBoutique"
   },
   "theme": {
     "lightMode": "☀️ Mode Clair",
     "darkMode": "🌙 Mode Sombre",
-    "switchTo": "Basculer vers le mode {{mode}}"
+    "switchTo": "Passer au mode {{mode}}"
   },
   "language": {
     "current": "Langue",
@@ -16,14 +16,15 @@
     "arabic": "العربية",
     "spanish": "Español",
     "french": "Français",
-    "switchTo": "Basculer vers {{language}}"
+    "switchTo": "Passer à {{language}}"
   },
   "navigation": {
     "products": "Produits",
     "favorites": "Favoris",
     "details": "Détails",
     "back": "Retour",
-    "home": "Accueil"
+    "home": "Accueil",
+    "settings": "Paramètres"
   },
   "products": {
     "title": "Produits",
@@ -33,24 +34,125 @@
     "removeFromFavorites": "Retirer des Favoris",
     "viewDetails": "Voir les Détails",
     "price": "Prix",
-    "description": "Description"
+    "description": "Description",
+    "features": "Caractéristiques",
+    "productId": "ID du Produit",
+    "addToCart": "Ajouter au Panier",
+    "shareProduct": "Partager le produit",
+    "viewFavorites": "Voir les favoris",
+    "notifications": "Notifications",
+    "goBack": "Retour"
   },
   "favorites": {
     "title": "Favoris",
-    "empty": "Aucun produit favori pour l'instant",
+    "empty": "Aucun produit favori pour le moment",
     "added": "Ajouté aux favoris",
-    "removed": "Retiré des favoris"
+    "removed": "Retiré des favoris",
+    "loading": "Chargement des favoris...",
+    "clearAll": "Tout Effacer",
+    "clearAllTitle": "Effacer Tous les Favoris",
+    "clearAllMessage": "Êtes-vous sûr de vouloir retirer tous les produits de vos favoris ?",
+    "cancel": "Annuler",
+    "success": "Succès",
+    "allCleared": "Tous les favoris ont été effacés.",
+    "error": "Erreur",
+    "failedToClear": "Impossible d'effacer les favoris. Veuillez réessayer.",
+    "failedToRefresh": "Impossible de rafraîchir les favoris. Veuillez réessayer.",
+    "browseProducts": "Parcourir les Produits",
+    "startAdding": "Commencez par ajouter des produits à vos favoris pour les voir ici. Appuyez sur l'icône du cœur sur n'importe quel produit pour l'ajouter à vos favoris."
   },
-  "accessibility": {
-    "themeToggle": "Basculer le mode de thème",
-    "languageToggle": "Changer de langue",
-    "productCard": "Carte produit",
-    "favoriteButton": "Basculer favori"
+  "search": {
+    "placeholder": "Rechercher des produits...",
+    "clearSearch": "Effacer la Recherche",
+    "searchProducts": "Rechercher des produits",
+    "clearSearchLabel": "Effacer la recherche"
+  },
+  "categories": {
+    "loading": "Chargement des catégories...",
+    "all": "Tout",
+    "category": "catégorie",
+    "products": "produits"
+  },
+  "loading": {
+    "loading": "Chargement...",
+    "loadingProducts": "Chargement des produits...",
+    "loadingFavorites": "Chargement des favoris...",
+    "loadingProductDetails": "Chargement des détails du produit...",
+    "loadingCategories": "Chargement des catégories...",
+    "loadingIndicator": "Indicateur de chargement"
   },
   "errors": {
     "general": "Quelque chose s'est mal passé",
     "network": "Erreur réseau",
     "loading": "Échec du chargement",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "productNotFound": "Produit non trouvé",
+    "productNotFoundMessage": "Le produit que vous recherchez n'existe pas.",
+    "failedToLoadProducts": "Impossible de charger les produits. Veuillez vérifier votre connexion et réessayer.",
+    "failedToLoadFavorites": "Impossible de charger vos favoris. Veuillez vérifier votre connexion et réessayer.",
+    "noProductsFound": "Aucun produit trouvé",
+    "noProductsInCategory": "Aucun produit dans la catégorie",
+    "noProductsAvailable": "Aucun produit disponible",
+    "noProductsMatch": "Aucun produit ne correspond à votre recherche pour \"{{query}}\". Essayez d'ajuster vos termes de recherche.",
+    "noProductsInCategoryMessage": "Aucun produit trouvé dans la catégorie \"{{category}}\". Essayez de sélectionner une catégorie différente.",
+    "noProductsAvailableMessage": "Aucun produit n'est disponible pour le moment. Veuillez revenir plus tard.",
+    "goBack": "Retour",
+    "showAll": "Afficher Tout"
+  },
+  "accessibility": {
+    "themeToggle": "Basculer le mode de thème",
+    "languageToggle": "Changer de langue",
+    "productCard": "Produit : {{name}}, Prix : {{price}}",
+    "productImage": "Image de {{name}}",
+    "favoriteButton": "Basculer le favori",
+    "backButton": "Retour",
+    "shareButton": "Partager le produit",
+    "searchInput": "Rechercher des produits",
+    "searchClearButton": "Effacer la recherche",
+    "categoryChip": "catégorie {{name}} avec {{count}} produits",
+    "languageOption": "Sélectionner la langue {{name}}",
+    "clearAllFavorites": "Effacer tous les favoris",
+    "addToCartButton": "Ajouter au panier",
+    "settingItem": "{{title}}",
+    "currentLanguage": "Langue actuelle : {{language}}",
+    "viewFavorites": "Voir les favoris"
+  },
+  "settings": {
+    "languageAndRegion": "Langue et Région",
+    "language": "Langue",
+    "chooseLanguage": "Choisissez votre langue préférée",
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "darkModeEnabled": "Mode sombre activé",
+    "lightModeEnabled": "Mode clair activé",
+    "appInformation": "Informations sur l'App",
+    "aboutMyShop": "À propos de MaBoutique",
+    "version": "Version 1.0.0 • Build 1",
+    "rateApp": "Évaluer l'App",
+    "shareFeedback": "Partager votre avis",
+    "support": "Support",
+    "getHelp": "Obtenir de l'aide et nous contacter",
+    "features": "Fonctionnalités",
+    "shoppingCart": "Panier d'Achat",
+    "manageCart": "Gérer les articles du panier",
+    "favorites": "Favoris",
+    "viewSaved": "Voir les articles sauvegardés"
+  },
+  "product": {
+    "rating": "4.8 (128 avis)",
+    "reviews": "(24 avis)",
+    "freeShipping": "Livraison gratuite pour les commandes de plus de 50€",
+    "warranty": "Garantie d'1 an incluse",
+    "returnPolicy": "Politique de retour de 30 jours",
+    "star": "★"
+  },
+  "common": {
+    "favorite": "favori",
+    "favorites": "favoris",
+    "tryAgain": "Réessayer",
+    "checkConnection": "Veuillez vérifier votre connexion et réessayer.",
+    "checkBackLater": "Veuillez revenir plus tard.",
+    "adjustSearchTerms": "Essayez d'ajuster vos termes de recherche.",
+    "selectDifferentCategory": "Essayez de sélectionner une catégorie différente."
   }
 }

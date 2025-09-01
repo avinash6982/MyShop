@@ -7,6 +7,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { MagnifyingGlassIcon, XMarkIcon } from 'react-native-heroicons/outline';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { colors, spacing, borderRadius, shadows, typography } from '../styles';
@@ -29,6 +30,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   initialValue = '',
   debounceMs = 300,
 }) => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState(initialValue);
   const [isFocused, setIsFocused] = useState(false);
   const { colors: themeColors, isDark } = useTheme();
@@ -107,7 +109,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           autoCapitalize="none"
           autoCorrect={false}
           accessible={true}
-          accessibilityLabel="Search products"
+          accessibilityLabel={t('accessibility.searchInput')}
           accessibilityRole="search"
           testID="search-input"
         />
@@ -121,7 +123,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             ]}
             onPress={handleClear}
             accessible={true}
-            accessibilityLabel="Clear search"
+            accessibilityLabel={t('accessibility.searchClearButton')}
             accessibilityRole="button"
             testID="search-clear-button"
           >

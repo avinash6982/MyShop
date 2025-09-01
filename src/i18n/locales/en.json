@@ -23,7 +23,8 @@
     "favorites": "Favorites",
     "details": "Details",
     "back": "Back",
-    "home": "Home"
+    "home": "Home",
+    "settings": "Settings"
   },
   "products": {
     "title": "Products",
@@ -33,24 +34,125 @@
     "removeFromFavorites": "Remove from Favorites",
     "viewDetails": "View Details",
     "price": "Price",
-    "description": "Description"
+    "description": "Description",
+    "features": "Features",
+    "productId": "Product ID",
+    "addToCart": "Add to Cart",
+    "shareProduct": "Share product",
+    "viewFavorites": "View favorites",
+    "notifications": "Notifications",
+    "goBack": "Go back"
   },
   "favorites": {
     "title": "Favorites",
     "empty": "No favorite products yet",
     "added": "Added to favorites",
-    "removed": "Removed from favorites"
+    "removed": "Removed from favorites",
+    "loading": "Loading favorites...",
+    "clearAll": "Clear All",
+    "clearAllTitle": "Clear All Favorites",
+    "clearAllMessage": "Are you sure you want to remove all products from your favorites?",
+    "cancel": "Cancel",
+    "success": "Success",
+    "allCleared": "All favorites have been cleared.",
+    "error": "Error",
+    "failedToClear": "Failed to clear favorites. Please try again.",
+    "failedToRefresh": "Failed to refresh favorites. Please try again.",
+    "browseProducts": "Browse Products",
+    "startAdding": "Start adding products to your favorites to see them here. Tap the heart icon on any product to add it to your favorites."
   },
-  "accessibility": {
-    "themeToggle": "Toggle theme mode",
-    "languageToggle": "Change language",
-    "productCard": "Product card",
-    "favoriteButton": "Toggle favorite"
+  "search": {
+    "placeholder": "Search products...",
+    "clearSearch": "Clear Search",
+    "searchProducts": "Search products",
+    "clearSearchLabel": "Clear search"
+  },
+  "categories": {
+    "loading": "Loading categories...",
+    "all": "All",
+    "category": "category",
+    "products": "products"
+  },
+  "loading": {
+    "loading": "Loading...",
+    "loadingProducts": "Loading products...",
+    "loadingFavorites": "Loading favorites...",
+    "loadingProductDetails": "Loading product details...",
+    "loadingCategories": "Loading categories...",
+    "loadingIndicator": "Loading indicator"
   },
   "errors": {
     "general": "Something went wrong",
     "network": "Network error",
     "loading": "Failed to load",
-    "retry": "Retry"
+    "retry": "Try Again",
+    "productNotFound": "Product not found",
+    "productNotFoundMessage": "The product you're looking for doesn't exist.",
+    "failedToLoadProducts": "Failed to load products. Please check your connection and try again.",
+    "failedToLoadFavorites": "Failed to load your favorites. Please check your connection and try again.",
+    "noProductsFound": "No products found",
+    "noProductsInCategory": "No products in category",
+    "noProductsAvailable": "No products available",
+    "noProductsMatch": "No products match your search for \"{{query}}\". Try adjusting your search terms.",
+    "noProductsInCategoryMessage": "No products found in the \"{{category}}\" category. Try selecting a different category.",
+    "noProductsAvailableMessage": "There are no products available at the moment. Please check back later.",
+    "goBack": "Go Back",
+    "showAll": "Show All"
+  },
+  "accessibility": {
+    "themeToggle": "Toggle theme mode",
+    "languageToggle": "Change language",
+    "productCard": "Product: {{name}}, Price: {{price}}",
+    "productImage": "Image of {{name}}",
+    "favoriteButton": "Toggle favorite",
+    "backButton": "Go back",
+    "shareButton": "Share product",
+    "searchInput": "Search products",
+    "searchClearButton": "Clear search",
+    "categoryChip": "{{name}} category with {{count}} products",
+    "languageOption": "Select {{name}} language",
+    "clearAllFavorites": "Clear all favorites",
+    "addToCartButton": "Add to cart",
+    "settingItem": "{{title}}",
+    "currentLanguage": "Current language: {{language}}",
+    "viewFavorites": "View favorites"
+  },
+  "settings": {
+    "languageAndRegion": "Language & Region",
+    "language": "Language",
+    "chooseLanguage": "Choose your preferred language",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "darkModeEnabled": "Dark mode enabled",
+    "lightModeEnabled": "Light mode enabled",
+    "appInformation": "App Information",
+    "aboutMyShop": "About MyShop",
+    "version": "Version 1.0.0 • Build 1",
+    "rateApp": "Rate App",
+    "shareFeedback": "Share your feedback",
+    "support": "Support",
+    "getHelp": "Get help and contact us",
+    "features": "Features",
+    "shoppingCart": "Shopping Cart",
+    "manageCart": "Manage your cart items",
+    "favorites": "Favorites",
+    "viewSaved": "View your saved items"
+  },
+  "product": {
+    "rating": "4.8 (128 reviews)",
+    "reviews": "(24 reviews)",
+    "freeShipping": "Free shipping on orders over $50",
+    "warranty": "1 year warranty included",
+    "returnPolicy": "30-day return policy",
+    "star": "★"
+  },
+  "common": {
+    "favorite": "favorite",
+    "favorites": "favorites",
+    "tryAgain": "Try Again",
+    "checkConnection": "Please check your connection and try again.",
+    "checkBackLater": "Please check back later.",
+    "adjustSearchTerms": "Try adjusting your search terms.",
+    "selectDifferentCategory": "Try selecting a different category."
   }
 }
