@@ -67,10 +67,16 @@ export const rtlStyle = {
   /**
    * Position values for RTL
    */
-  position: (left: number, right: number) => ({
-    left: I18nManager.isRTL ? right : left,
-    right: I18nManager.isRTL ? left : right,
-  }),
+  position: (left?: number, right?: number) => {
+    const result: any = {};
+    if (left !== undefined) {
+      result.left = I18nManager.isRTL ? right : left;
+    }
+    if (right !== undefined) {
+      result.right = I18nManager.isRTL ? left : right;
+    }
+    return result;
+  },
   
   /**
    * Border radius for RTL

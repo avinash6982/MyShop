@@ -92,8 +92,6 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
       // Performance optimizations
       updateCellsBatchingPeriod={50}
       disableVirtualization={false}
-      // RTL support
-      inverted={isRTL}
     />
   );
 };

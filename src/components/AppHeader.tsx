@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, shadows } from '../styles';
+import { rtlStyle } from '../utils/rtl';
 import { ThemeToggle } from './ThemeToggle';
 import { SimpleIcon } from './SimpleIcons';
 
@@ -52,7 +53,10 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               color={themeColors.primary} 
             />
           </View>
-          <View style={styles.headerTextContainer}>
+          <View style={[
+            styles.headerTextContainer,
+            rtlStyle.marginHorizontal(spacing.sm, 0)
+          ]}>
             <Text style={[
               styles.headerTitle,
               { color: themeColors.text }

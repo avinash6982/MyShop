@@ -54,7 +54,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
         contentContainerStyle={styles.scrollContent}
         style={styles.scrollView}
       >
-        {categories.map((category) => {
+        {(isRTL ? [...categories].reverse() : categories).map((category) => {
           const isSelected = selectedCategory === category.id;
           
           return (

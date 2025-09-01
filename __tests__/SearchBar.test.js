@@ -27,12 +27,22 @@ jest.mock('../src/utils/helpers', () => ({
 jest.mock('../src/styles', () => ({
   colors: {},
   spacing: { sm: 8, md: 16, lg: 24 },
-  borderRadius: { lg: 8 },
-  typography: { body: { fontSize: 16 } },
+  borderRadius: { lg: 8, xl: 12 },
+  typography: { 
+    body: { fontSize: 16 },
+    button: { fontSize: 16 },
+    caption: { fontSize: 12 }
+  },
+  shadows: {
+    light: { small: {}, medium: {} },
+    dark: { small: {}, medium: {} }
+  }
 }));
 
 jest.mock('../src/utils/rtl', () => ({
-  rtlStyle: () => ({}),
+  rtlStyle: {
+    marginHorizontal: () => ({}),
+  },
 }));
 
 describe('SearchBar', () => {

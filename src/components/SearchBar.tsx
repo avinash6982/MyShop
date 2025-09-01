@@ -87,7 +87,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {/* Search Icon */}
       <View style={[
         styles.searchIcon,
-        { marginRight: isRTL ? 0 : spacing.sm, marginLeft: isRTL ? spacing.sm : 0 }
+        rtlStyle.marginHorizontal(0, spacing.sm)
       ]}>
         <SimpleIcon 
           name="search"
@@ -117,7 +117,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {/* Clear Button */}
       {searchQuery.length > 0 && (
         <TouchableOpacity
-          style={styles.clearButton}
+          style={[
+            styles.clearButton,
+            rtlStyle.marginHorizontal(spacing.sm, 0)
+          ]}
           onPress={handleClear}
           accessible={true}
           accessibilityLabel="Clear search"

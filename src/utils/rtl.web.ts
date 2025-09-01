@@ -87,12 +87,16 @@ export const rtlStyle = {
   /**
    * Position values for RTL
    */
-  position: (left: number, right: number) => {
+  position: (left?: number, right?: number) => {
     const isRTL = isCurrentlyRTL();
-    return {
-      left: isRTL ? right : left,
-      right: isRTL ? left : right,
-    };
+    const result: any = {};
+    if (left !== undefined) {
+      result.left = isRTL ? right : left;
+    }
+    if (right !== undefined) {
+      result.right = isRTL ? left : right;
+    }
+    return result;
   },
   
   /**

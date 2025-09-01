@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity, StyleSheet, Animated, Text } from 'react-native';
 import { useTheme } from '../hooks';
+import { useLanguage } from '../hooks';
 import { spacing, borderRadius, shadows, typography } from '../styles';
 import { SimpleIcon } from './SimpleIcons';
 
@@ -37,6 +38,8 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
   };
 
   const getPosition = () => {
+    const { isRTL } = useLanguage();
+    
     switch (position) {
       case 'bottom-left':
         return { bottom: spacing.xl, left: spacing.xl };
@@ -45,7 +48,10 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
       case 'top-left':
         return { top: spacing.xl, left: spacing.xl };
       default:
-        return { bottom: spacing.xl, right: spacing.xl };
+        // For bottom-right, flip to bottom-left in RTL
+        return isRTL 
+          ? { bottom: spacing.xl, left: spacing.xl }
+          : { bottom: spacing.xl, right: spacing.xl };
     }
   };
 

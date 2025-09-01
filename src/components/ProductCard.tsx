@@ -78,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
           accessibilityLabel={`Image of ${product.name}`}
         />
         
-        {/* Favorite Button */}
+        {/* Favorite Button - RTL-aware positioning */}
         {showFavoriteButton && (
           <TouchableOpacity
             style={[
@@ -86,6 +86,8 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
               {
                 backgroundColor: themeColors.surface,
                 shadowColor: themeColors.shadow,
+                ...rtlStyle.position(undefined, spacing.sm), // RTL-aware positioning
+                top: spacing.sm,
               },
               isDark ? shadows.dark.small : shadows.light.small,
             ]}
@@ -103,10 +105,14 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
           </TouchableOpacity>
         )}
 
-        {/* Price Badge */}
+        {/* Price Badge - RTL-aware positioning */}
         <View style={[
           styles.priceBadge,
-          { backgroundColor: themeColors.primary }
+          { 
+            backgroundColor: themeColors.primary,
+            ...rtlStyle.position(spacing.sm, undefined), // RTL-aware positioning
+            bottom: spacing.sm,
+          }
         ]}>
           <Text style={styles.priceBadgeText}>
             {formatPrice(product.price)}
@@ -141,10 +147,23 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({
         </Text>
 
         {/* Rating and Reviews Placeholder */}
-        <View style={styles.ratingContainer}>
-          <View style={styles.ratingStars}>
+        <View style={[
+          styles.ratingContainer,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' }
+        ]}>
+          <View style={[
+            styles.ratingStars,
+            { flexDirection: isRTL ? 'row-reverse' : 'row' }
+          ]}>
             {[1, 2, 3, 4, 5].map((star) => (
-              <Text key={star} style={[styles.star, { color: themeColors.warning }]}>
+              <Text key={star} style={[
+                styles.star, 
+                { 
+                  color: themeColors.warning,
+                  marginRight: isRTL ? 0 : 2,
+                  marginLeft: isRTL ? 2 : 0,
+                }
+              ]}>
                 ★
               </Text>
             ))}
@@ -180,8 +199,6 @@ const styles = StyleSheet.create({
   },
   favoriteButton: {
     position: 'absolute',
-    top: spacing.sm,
-    right: spacing.sm,
     width: 36,
     height: 36,
     borderRadius: 18,
@@ -191,8 +208,6 @@ const styles = StyleSheet.create({
   },
   priceBadge: {
     position: 'absolute',
-    bottom: spacing.sm,
-    left: spacing.sm,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
     borderRadius: borderRadius.md,
@@ -219,17 +234,14 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   ratingContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   ratingStars: {
-    flexDirection: 'row',
     alignItems: 'center',
   },
   star: {
     fontSize: 14,
-    marginRight: 2,
   },
   reviewCount: {
     fontSize: typography.caption.fontSize,
