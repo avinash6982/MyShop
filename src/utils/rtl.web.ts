@@ -25,6 +25,7 @@ export const forceRTL = async (): Promise<void> => {
       // On web, we can set the dir attribute on the document
       (globalThis as any).document.documentElement.dir = 'rtl';
       (globalThis as any).document.body.dir = 'rtl';
+      console.log('RTL layout enabled on web.');
     }
   } catch (error) {
     console.warn('Error forcing RTL:', error);
@@ -40,6 +41,7 @@ export const forceLTR = async (): Promise<void> => {
       // On web, we can set the dir attribute on the document
       (globalThis as any).document.documentElement.dir = 'ltr';
       (globalThis as any).document.body.dir = 'ltr';
+      console.log('LTR layout enabled on web.');
     }
   } catch (error) {
     console.warn('Error forcing LTR:', error);

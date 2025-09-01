@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { I18nManager } from 'react-native';
+import { I18nManager, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isRTLLanguage, forceRTL, forceLTR } from '../utils/rtl';
+import { restartApp, isRestartRequired } from '../utils/restart';
 
 export type SupportedLanguage = 'en' | 'ar' | 'he' | 'fa' | 'ur' | 'es' | 'fr';
 
@@ -99,6 +100,52 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       
       // Handle RTL layout changes
       const newIsRTL = isRTLLanguage(language);
+      
+      // Check if restart is required for layout changes
+      if (isRestartRequired(isRTL, newIsRTL)) {
+        // Apply the new layout direction
+        if (newIsRTL) {
+          await forceRTL();
+        } else {
+          await forceLTR();
+        }
+        
+        // Show restart alert
+        Alert.alert(
+          'Restart Required',
+          'The app needs to restart to apply the layout changes. Please close and reopen the app.',
+          [
+            {
+              text: 'Restart Now',
+              onPress: () => {
+                // Save the new language first
+                AsyncStorage.setItem('user-language', language);
+                setCurrentLanguage(language);
+                setIsRTL(newIsRTL);
+                
+                // Then restart the app
+                restartApp();
+              },
+            },
+            {
+              text: 'Later',
+              onPress: () => {
+                // Save the new language but don't restart
+                AsyncStorage.setItem('user-language', language);
+                setCurrentLanguage(language);
+                setIsRTL(newIsRTL);
+                setIsLoading(false);
+              },
+              style: 'cancel',
+            },
+          ],
+          { cancelable: false }
+        );
+        
+        return; // Exit early since we're handling restart
+      }
+      
+      // No restart required, just update normally
       if (newIsRTL !== isRTL) {
         if (newIsRTL) {
           await forceRTL();

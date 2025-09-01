@@ -1,4 +1,5 @@
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
+import { restartApp } from './restart';
 
 // Languages that require RTL layout
 export const RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'];
@@ -12,13 +13,26 @@ export const isRTLLanguage = (languageCode: string): boolean => {
 
 /**
  * Force RTL layout for the app
+ * Note: This requires an app restart to take effect
  */
 export const forceRTL = async (): Promise<void> => {
   try {
+    console.log('Attempting to force RTL layout...');
+    console.log('Current I18nManager.isRTL:', I18nManager.isRTL);
+    
     if (!I18nManager.isRTL) {
       I18nManager.forceRTL(true);
-      // Note: In a real app, you might want to restart the app here
-      // For development, we'll handle this with state management
+      console.log('RTL layout enabled. App restart required for changes to take effect.');
+      
+      // On web, we can also set the document direction
+      if (Platform.OS === 'web' && typeof (globalThis as any).document !== 'undefined') {
+        const doc = (globalThis as any).document;
+        doc.documentElement.dir = 'rtl';
+        doc.body.dir = 'rtl';
+        console.log('RTL layout also set on web document');
+      }
+    } else {
+      console.log('RTL layout already enabled');
     }
   } catch (error) {
     console.warn('Error forcing RTL:', error);
@@ -27,13 +41,26 @@ export const forceRTL = async (): Promise<void> => {
 
 /**
  * Force LTR layout for the app
+ * Note: This requires an app restart to take effect
  */
 export const forceLTR = async (): Promise<void> => {
   try {
+    console.log('Attempting to force LTR layout...');
+    console.log('Current I18nManager.isRTL:', I18nManager.isRTL);
+    
     if (I18nManager.isRTL) {
       I18nManager.forceRTL(false);
-      // Note: In a real app, you might want to restart the app here
-      // For development, we'll handle this with state management
+      console.log('LTR layout enabled. App restart required for changes to take effect.');
+      
+      // On web, we can also set the document direction
+      if (Platform.OS === 'web' && typeof (globalThis as any).document !== 'undefined') {
+        const doc = (globalThis as any).document;
+        doc.documentElement.dir = 'ltr';
+        doc.body.dir = 'ltr';
+        console.log('LTR layout also set on web document');
+      }
+    } else {
+      console.log('LTR layout already enabled');
     }
   } catch (error) {
     console.warn('Error forcing LTR:', error);
@@ -44,7 +71,9 @@ export const forceLTR = async (): Promise<void> => {
  * Get the current RTL state
  */
 export const isCurrentlyRTL = (): boolean => {
-  return I18nManager.isRTL;
+  const isRTL = I18nManager.isRTL;
+  console.log('Current RTL state:', isRTL);
+  return isRTL;
 };
 
 /**
