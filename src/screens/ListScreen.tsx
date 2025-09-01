@@ -1,15 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  SafeAreaView,
-} from 'react-native';
+import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useProducts } from '../hooks/useProducts';
 import { useFavorites } from '../hooks/useFavorites';
-import { Product } from '../types'; 
+import { Product } from '../types';
 import { SearchBar } from '../components/SearchBar';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
@@ -22,45 +18,67 @@ export const ListScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
-  
+
   const [selectedCategory, setSelectedCategory] = useState('all');
-  
+  const [filterLoading, setFilterLoading] = useState(false);
+
   const {
+    products,
     filteredProducts,
     loading,
     error,
     searchQuery,
     setSearchQuery,
     refreshProducts,
+    advancedFilter,
   } = useProducts();
 
-  const {
-    favorites,
-    addToFavorites,
-    removeFromFavorites,
-    isFavorited,
-  } = useFavorites();
+  const { favorites, addToFavorites, removeFromFavorites, isFavorited } =
+    useFavorites();
+
+  // Apply category filter with loading state
+  const applyCategoryFilter = useCallback(async (categoryId: string) => {
+    setFilterLoading(true);
+    
+    // Simulate filter delay for better UX
+    await new Promise<void>(resolve => setTimeout(() => resolve(), 300));
+    
+    if (categoryId === 'all') {
+      // Clear category filter
+      advancedFilter({ category: undefined });
+    } else {
+      // Apply category filter
+      advancedFilter({ category: categoryId });
+    }
+    
+    setFilterLoading(false);
+  }, [advancedFilter]);
 
   // Handle favorite toggle
-  const handleFavoriteToggle = useCallback((product: Product) => {
-    if (isFavorited(product.id)) {
-      removeFromFavorites(product.id);
-    } else {
-      addToFavorites(product);
-    }
-  }, [isFavorited, addToFavorites, removeFromFavorites]);
+  const handleFavoriteToggle = useCallback(
+    (product: Product) => {
+      if (isFavorited(product.id)) {
+        removeFromFavorites(product.id);
+      } else {
+        addToFavorites(product);
+      }
+    },
+    [isFavorited, addToFavorites, removeFromFavorites],
+  );
 
   // Handle search
-  const handleSearch = useCallback((query: string) => {
-    setSearchQuery(query);
-  }, [setSearchQuery]);
+  const handleSearch = useCallback(
+    (query: string) => {
+      setSearchQuery(query);
+    },
+    [setSearchQuery],
+  );
 
   // Handle category selection
-  const handleCategorySelect = useCallback((categoryId: string) => {
+  const handleCategorySelect = useCallback(async (categoryId: string) => {
     setSelectedCategory(categoryId);
-    // TODO: Implement category filtering logic
-    console.log('Selected category:', categoryId);
-  }, []);
+    await applyCategoryFilter(categoryId);
+  }, [applyCategoryFilter]);
 
   // Handle refresh
   const handleRefresh = useCallback(async () => {
@@ -73,9 +91,12 @@ export const ListScreen: React.FC = () => {
   }, [refreshProducts]);
 
   // Handle product press
-  const handleProductPress = useCallback((product: Product) => {
-    navigation.navigate('ProductDetails', { productId: product.id });
-  }, [navigation]);
+  const handleProductPress = useCallback(
+    (product: Product) => {
+      navigation.navigate('ProductDetails', { productId: product.id });
+    },
+    [navigation],
+  );
 
   // Handle favorites press
   const handleFavoritesPress = useCallback(() => {
@@ -90,8 +111,8 @@ export const ListScreen: React.FC = () => {
 
   // Render empty state
   const renderEmptyState = useCallback(() => {
-    if (loading) return null;
-    
+    if (loading || filterLoading) return null;
+
     if (error) {
       return (
         <EmptyState
@@ -118,6 +139,19 @@ export const ListScreen: React.FC = () => {
       );
     }
 
+    if (selectedCategory !== 'all' && filteredProducts.length === 0) {
+      return (
+        <EmptyState
+          title="No products in category"
+          message={`No products found in the "${selectedCategory}" category. Try selecting a different category.`}
+          icon="empty"
+          actionText="Show All"
+          onAction={() => handleCategorySelect('all')}
+          showAction={true}
+        />
+      );
+    }
+
     if (filteredProducts.length === 0) {
       return (
         <EmptyState
@@ -129,29 +163,37 @@ export const ListScreen: React.FC = () => {
     }
 
     return null;
-  }, [loading, error, searchQuery, filteredProducts.length, handleRefresh, handleSearch]);
+  }, [
+    loading,
+    filterLoading,
+    error,
+    searchQuery,
+    selectedCategory,
+    filteredProducts.length,
+    handleRefresh,
+    handleSearch,
+    handleCategorySelect,
+  ]);
 
   // Loading state
   if (loading && filteredProducts.length === 0) {
     return (
-      <SafeAreaView style={[
-        styles.container,
-        { backgroundColor: themeColors.background }
-      ]}>
+      <SafeAreaView
+        style={[styles.container, { backgroundColor: themeColors.background }]}
+      >
         <LoadingSpinner text="Loading products..." />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={[
-      styles.container,
-      { backgroundColor: themeColors.background }
-    ]}> 
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: themeColors.background }]}
+    >
+
       {/* Custom App Bar */}
       <CustomAppBar
         screenName="Products"
-        favoritesCount={favorites.length}
         onFavoritesPress={handleFavoritesPress}
         onNotificationPress={handleNotificationsPress}
       />
@@ -168,6 +210,7 @@ export const ListScreen: React.FC = () => {
       <CategoryFilter
         onCategorySelect={handleCategorySelect}
         selectedCategory={selectedCategory}
+        products={products}
       />
 
       {/* Products Grid */}
@@ -176,7 +219,7 @@ export const ListScreen: React.FC = () => {
         onFavoriteToggle={handleFavoriteToggle}
         isFavorited={isFavorited}
         onRefresh={handleRefresh}
-        refreshing={loading}
+        refreshing={loading || filterLoading}
         ListEmptyComponent={renderEmptyState}
         testID="products-grid"
       />

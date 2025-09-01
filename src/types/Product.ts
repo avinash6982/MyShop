@@ -6,6 +6,14 @@ export interface Product {
   description: string;
 }
 
+export interface Category {
+  id: string;
+  name: string;
+  iconName: string;
+  color: string;
+  count: number; // Number of products in this category
+}
+
 export interface ProductListResponse {
   products: Product[];
   loading: boolean;

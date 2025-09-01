@@ -1,6 +1,16 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { Product } from '../types';
-import { favoritesStorage } from '../utils/storage';
+import { RootState, AppDispatch } from '../store/store';
+import {
+  addToFavoritesAsync,
+  removeFromFavoritesAsync,
+  clearFavoritesAsync,
+  loadFavoritesAsync,
+  addToFavoritesSync,
+  removeFromFavoritesSync,
+  clearFavoritesSync,
+} from '../store/slices/favoritesSlice';
 
 interface UseFavoritesReturn {
   favorites: Product[];
@@ -14,93 +24,48 @@ interface UseFavoritesReturn {
   toggleFavorite: (product: Product) => Promise<void>;
   getFavoritesCount: () => number;
   searchFavorites: (query: string) => Product[];
-  isOffline: boolean;
 }
 
 export const useFavorites = (): UseFavoritesReturn => {
-  const [favorites, setFavorites] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [isOffline, setIsOffline] = useState(false);
-
-  // Load favorites from storage
-  const loadFavorites = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      setIsOffline(false);
-      
-      const data = await favoritesStorage.loadFavorites();
-      setFavorites(data);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to load favorites';
-      setError(errorMessage);
-      console.error('Error loading favorites:', err);
-      
-      // Check if it's a storage error (offline)
-      if (err instanceof Error && err.message.includes('storage')) {
-        setIsOffline(true);
-        setError('Storage unavailable - favorites may not persist');
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const dispatch = useDispatch<AppDispatch>();
+  
+  // Get state from Redux store
+  const { items: favorites, loading, error } = useSelector((state: RootState) => state.favorites);
 
   // Add product to favorites
   const addToFavorites = useCallback(async (product: Product) => {
     try {
-      setError(null);
+      // Optimistic update for immediate UI response
+      dispatch(addToFavoritesSync(product));
       
-      // Optimistic update for better UX
-      setFavorites(prev => {
-        const exists = prev.some(fav => fav.id === product.id);
-        if (!exists) {
-          return [...prev, product];
-        }
-        return prev;
-      });
-      
-      await favoritesStorage.addToFavorites(product);
+      // Async operation for persistence
+      await dispatch(addToFavoritesAsync(product)).unwrap();
     } catch (err) {
       // Revert optimistic update on error
-      setFavorites(prev => prev.filter(fav => fav.id !== product.id));
-      
-      const errorMessage = err instanceof Error ? err.message : 'Failed to add to favorites';
-      setError(errorMessage);
+      dispatch(removeFromFavoritesSync(product.id));
       console.error('Error adding to favorites:', err);
-      
-      if (err instanceof Error && err.message.includes('storage')) {
-        setIsOffline(true);
-      }
+      throw err;
     }
-  }, []);
+  }, [dispatch]);
 
   // Remove product from favorites
   const removeFromFavorites = useCallback(async (productId: string) => {
     try {
-      setError(null);
+      // Optimistic update for immediate UI response
+      dispatch(removeFromFavoritesSync(productId));
       
-      // Optimistic update for better UX
-      const removedProduct = favorites.find(fav => fav.id === productId);
-      setFavorites(prev => prev.filter(fav => fav.id !== productId));
-      
-      await favoritesStorage.removeFromFavorites(productId);
+      // Async operation for persistence
+      await dispatch(removeFromFavoritesAsync(productId)).unwrap();
     } catch (err) {
       // Revert optimistic update on error
-      if (removedProduct) {
-        setFavorites(prev => [...prev, removedProduct]);
+      const product = favorites.find(fav => fav.id === productId);
+      if (product) {
+        dispatch(addToFavoritesSync(product));
       }
-      
-      const errorMessage = err instanceof Error ? err.message : 'Failed to remove from favorites';
-      setError(errorMessage);
       console.error('Error removing from favorites:', err);
-      
-      if (err instanceof Error && err.message.includes('storage')) {
-        setIsOffline(true);
-      }
+      throw err;
     }
-  }, [favorites]);
+  }, [dispatch, favorites]);
 
   // Toggle favorite status
   const toggleFavorite = useCallback(async (product: Product) => {
@@ -121,31 +86,31 @@ export const useFavorites = (): UseFavoritesReturn => {
   // Clear all favorites
   const clearFavorites = useCallback(async () => {
     try {
-      setError(null);
+      // Optimistic update for immediate UI response
+      dispatch(clearFavoritesSync());
       
-      // Optimistic update
-      const previousFavorites = [...favorites];
-      setFavorites([]);
-      
-      await favoritesStorage.clearFavorites();
+      // Async operation for persistence
+      await dispatch(clearFavoritesAsync()).unwrap();
     } catch (err) {
       // Revert optimistic update on error
-      setFavorites(previousFavorites);
-      
-      const errorMessage = err instanceof Error ? err.message : 'Failed to clear favorites';
-      setError(errorMessage);
+      const previousFavorites = [...favorites];
+      previousFavorites.forEach(product => {
+        dispatch(addToFavoritesSync(product));
+      });
       console.error('Error clearing favorites:', err);
-      
-      if (err instanceof Error && err.message.includes('storage')) {
-        setIsOffline(true);
-      }
+      throw err;
     }
-  }, [favorites]);
+  }, [dispatch, favorites]);
 
   // Refresh favorites from storage
   const refreshFavorites = useCallback(async () => {
-    await loadFavorites();
-  }, [loadFavorites]);
+    try {
+      await dispatch(loadFavoritesAsync()).unwrap();
+    } catch (err) {
+      console.error('Error refreshing favorites:', err);
+      throw err;
+    }
+  }, [dispatch]);
 
   // Get favorites count
   const getFavoritesCount = useCallback((): number => {
@@ -165,11 +130,6 @@ export const useFavorites = (): UseFavoritesReturn => {
     );
   }, [favorites]);
 
-  // Initial load
-  useEffect(() => {
-    loadFavorites();
-  }, [loadFavorites]);
-
   return {
     favorites,
     loading,
@@ -182,6 +142,5 @@ export const useFavorites = (): UseFavoritesReturn => {
     toggleFavorite,
     getFavoritesCount,
     searchFavorites,
-    isOffline,
   };
 };

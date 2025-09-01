@@ -5,21 +5,25 @@ import { store } from './src/store';
 import { LanguageProvider } from './src/contexts/LanguageContext';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AppNavigator } from './src/navigation/AppNavigator';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { ReduxInitializer } from './src/components/ReduxInitializer';
 
 function App() {
   console.log('App component rendering...');
-  
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Provider store={store}>
-        <LanguageProvider>
-          <ThemeProvider>
+    <SafeAreaProvider>
+      <SafeAreaView edges={['bottom', 'top']} style={{ flex: 1 }}>
+        <Provider store={store}>
+          <ReduxInitializer />
+          <LanguageProvider>
+            <ThemeProvider>
             <AppNavigator />
-          </ThemeProvider>
-        </LanguageProvider>
-      </Provider>
-    </SafeAreaView>
+            </ThemeProvider>
+          </LanguageProvider>
+        </Provider>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 

@@ -32,23 +32,34 @@ export const AppNavigator: React.FC = () => {
 
   // Update StatusBar based on theme and platform
   useEffect(() => {
-    // Set status bar style
-    StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true);
-    
-    // Set background color for Android
-    if (Platform.OS === 'android') {
-      StatusBar.setBackgroundColor(themeColors.surface, true);
-      StatusBar.setTranslucent(false);
-    }
+    console.log(
+      'Theme changed - isDark:',
+      isDark,
+      'surface color:',
+      themeColors.surface,
+    );
+    console.log('Platform:', Platform.OS);
+
+    // Debug theme values
+    console.log(
+      'AppNavigator render - isDark:',
+      isDark,
+      'surface:',
+      themeColors.surface,
+      'background:',
+      themeColors.background,
+    );
   }, [isDark, themeColors.surface]);
 
   return (
     <>
       <StatusBar
+        animated={true}
         barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={themeColors.surface}
+        backgroundColor={isDark ? '#4A4A4A' : themeColors.surface}
         translucent={false}
-        key={isDark ? 'dark' : 'light'}
+        showHideTransition="fade"
+        key={`statusbar-${isDark ? 'dark' : 'light'}-${themeColors.surface}`}
       />
       <NavigationContainer
         linking={linking}

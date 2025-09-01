@@ -20,6 +20,12 @@ export const typography = {
     lineHeight: 32,
     letterSpacing: 0,
   },
+  h4: {
+    fontSize: 20,
+    fontWeight: '600' as const,
+    lineHeight: 28,
+    letterSpacing: 0,
+  },
   
   // Body styles
   bodyLarge: {

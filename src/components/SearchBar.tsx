@@ -5,15 +5,13 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
-  Text,
 } from 'react-native';
-import { MagnifyingGlassIcon } from 'react-native-heroicons/outline';
+import { MagnifyingGlassIcon, XMarkIcon } from 'react-native-heroicons/outline';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { colors, spacing, borderRadius, shadows, typography } from '../styles';
 import { debounce } from '../utils/helpers';
 import { rtlStyle } from '../utils/rtl';
-import { SimpleIcon } from './SimpleIcons';
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -86,6 +84,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   return (
     <View style={styles.wrapper}>
       <View style={containerStyle}>
+        {/* Search Icon */}
+        <MagnifyingGlassIcon 
+          size={20} 
+          color={themeColors.textSecondary}
+          style={[
+            styles.searchIcon,
+            rtlStyle.marginHorizontal(0, spacing.sm)
+          ]}
+        />
+
         {/* Search Input */}
         <TextInput
           style={inputStyle}
@@ -93,7 +101,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           onChangeText={handleSearchChange}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          placeholder=""
+          placeholder={placeholder}
           placeholderTextColor={placeholderTextColor}
           returnKeyType="search"
           autoCapitalize="none"
@@ -117,31 +125,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             accessibilityRole="button"
             testID="search-clear-button"
           >
-            <SimpleIcon 
-              name="close"
-              size={18} 
+            <XMarkIcon 
+              size={16} 
               color={themeColors.textSecondary} 
             />
           </TouchableOpacity>
         )}
-
-        {/* Integrated Search Button */}
-        <TouchableOpacity
-          style={[
-            styles.searchButton,
-            { backgroundColor: themeColors.primary }
-          ]}
-          onPress={() => onSearch(searchQuery)}
-          accessible={true}
-          accessibilityLabel="Search"
-          accessibilityRole="button"
-          testID="search-button"
-        >
-          <MagnifyingGlassIcon 
-            size={18} 
-            color="#FFFFFF" 
-          />
-        </TouchableOpacity>
       </View>
     </View>
   );
@@ -155,12 +144,14 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: borderRadius.xl,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    elevation: 2,
-    minHeight: isMobile ? 52 : 56,
+    minHeight: isMobile ? 48 : 56,
+  },
+  searchIcon: {
+    opacity: 0.7,
   },
   input: {
     flex: 1,
@@ -172,20 +163,11 @@ const styles = StyleSheet.create({
     minHeight: 24,
   },
   clearButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'transparent',
-    marginRight: spacing.sm,
-  },
-  searchButton: {
-    width: 40,
-    height: 40,
-    borderRadius: borderRadius.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 2,
   },
 });

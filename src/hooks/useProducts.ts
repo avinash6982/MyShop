@@ -47,12 +47,18 @@ export const useProducts = (): UseProductsReturn => {
   }>({});
   const [isOffline, setIsOffline] = useState(false);
 
-  // Fetch products from API with offline fallback
+  // Fetch products from API with offline fallback and random delay
   const fetchProductsData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       setIsOffline(false);
+      
+      // Add random delay to simulate network latency (1-3 seconds)
+      const randomDelay = Math.random() * 2000 + 1000;
+      console.log(`Simulating network delay: ${Math.round(randomDelay)}ms`);
+      
+      await new Promise(resolve => setTimeout(resolve, randomDelay));
       
       const data = await fetchProducts();
       setProducts(data);

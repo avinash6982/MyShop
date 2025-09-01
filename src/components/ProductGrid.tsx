@@ -6,6 +6,7 @@ import { Product } from '../types';
 import { spacing, shadows } from '../styles';
 import { getGridColumns, getGridSpacing } from '../utils/helpers';
 import { ProductCard } from './ProductCard';
+import { ProductGridSkeleton } from './ProductGridSkeleton';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -49,8 +50,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
     />
   );
 
+  // Show skeleton during refresh if no products
+  if (refreshing && products.length === 0) {
+    return <ProductGridSkeleton count={6} testID="refresh-skeleton" />;
+  }
+
   // Get item layout for performance optimization
-  const getItemLayout = (data: Product[] | null, index: number) => ({
+  const getItemLayout = (data: ArrayLike<Product> | null | undefined, index: number) => ({
     length: 320, // Product card height
     offset: 320 * Math.floor(index / numColumns),
     index,

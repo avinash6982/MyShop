@@ -1,53 +1,55 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { spacing, typography, borderRadius, shadows } from '../styles';
 import { SimpleIcon } from './SimpleIcons';
-
-interface Category {
-  id: string;
-  name: string;
-  iconName: string;
-  color: string;
-}
+import { Category } from '../types';
+import { getCategoriesWithCounts } from '../utils/api';
 
 interface CategoryFilterProps {
   onCategorySelect: (categoryId: string) => void;
   selectedCategory?: string;
+  products: any[]; // Products array to calculate category counts
 }
-
-const categories: Category[] = [
-  { id: 'all', name: 'All', iconName: 'sparkles', color: '#007AFF' },
-  { id: 'phones', name: 'Phones', iconName: 'phone', color: '#5856D6' },
-  { id: 'computers', name: 'Computers', iconName: 'computer', color: '#34C759' },
-  { id: 'cameras', name: 'Cameras', iconName: 'camera', color: '#FF9500' },
-  { id: 'audio', name: 'Audio', iconName: 'speaker', color: '#FF3B30' },
-  { id: 'gaming', name: 'Gaming', iconName: 'gaming', color: '#AF52DE' },
-  { id: 'home', name: 'Home', iconName: 'homeIcon', color: '#FF2D92' },
-  { id: 'health', name: 'Health', iconName: 'health', color: '#FF6B35' },
-];
 
 export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   onCategorySelect,
   selectedCategory = 'all',
+  products,
 }) => {
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Generate categories from actual product data
+  useEffect(() => {
+    if (products.length > 0) {
+      const generatedCategories = getCategoriesWithCounts(products);
+      setCategories(generatedCategories);
+      setLoading(false);
+    }
+  }, [products]);
 
   const handleCategoryPress = (categoryId: string) => {
     onCategorySelect(categoryId);
   };
 
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <Text style={[styles.loadingText, { color: themeColors.textSecondary }]}>
+            Loading categories...
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
-      <Text style={[
-        styles.title,
-        { color: themeColors.text }
-      ]}>
-        Categories
-      </Text>
-      
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -61,7 +63,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             <TouchableOpacity
               key={category.id}
               style={[
-                styles.categoryItem,
+                styles.categoryChip,
                 {
                   backgroundColor: isSelected 
                     ? themeColors.primary 
@@ -77,35 +79,47 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               ]}
               onPress={() => handleCategoryPress(category.id)}
               accessible={true}
-              accessibilityLabel={`${category.name} category`}
+              accessibilityLabel={`${category.name} category with ${category.count} products`}
               accessibilityRole="button"
               testID={`category-${category.id}`}
-              activeOpacity={0.8}
+              activeOpacity={0.7}
             >
-              <View style={[
-                styles.iconContainer,
-                {
-                  backgroundColor: isSelected 
-                    ? '#FFFFFF' 
-                    : category.color + '20',
-                }
-              ]}>
+              <View style={styles.chipContent}>
                 <SimpleIcon 
                   name={category.iconName}
-                  size={20} 
-                  color={isSelected ? themeColors.primary : category.color} 
+                  size={14} 
+                  color={isSelected ? '#FFFFFF' : category.color} 
                 />
+                <Text style={[
+                  styles.categoryName,
+                  {
+                    color: isSelected 
+                      ? '#FFFFFF' 
+                      : themeColors.text,
+                  }
+                ]}>
+                  {category.name}
+                </Text>
+                <View style={[
+                  styles.countBadge,
+                  {
+                    backgroundColor: isSelected 
+                      ? '#FFFFFF' 
+                      : themeColors.primary + '20',
+                  }
+                ]}>
+                  <Text style={[
+                    styles.countText,
+                    {
+                      color: isSelected 
+                        ? themeColors.primary 
+                        : themeColors.primary,
+                    }
+                  ]}>
+                    {category.count}
+                  </Text>
+                </View>
               </View>
-              <Text style={[
-                styles.categoryName,
-                {
-                  color: isSelected 
-                    ? '#FFFFFF' 
-                    : themeColors.text,
-                }
-              ]}>
-                {category.name}
-              </Text>
             </TouchableOpacity>
           );
         })}
@@ -118,11 +132,13 @@ const styles = StyleSheet.create({
   container: {
     marginVertical: spacing.sm,
   },
-  title: {
-    fontSize: typography.h3.fontSize,
-    fontWeight: '600',
-    marginBottom: spacing.md,
+  loadingContainer: {
     paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
+  loadingText: {
+    fontSize: typography.body.fontSize,
+    textAlign: 'center',
   },
   scrollView: {
     flexGrow: 0,
@@ -131,28 +147,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingRight: spacing.xl,
   },
-  categoryItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  categoryChip: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    marginRight: spacing.md,
-    borderRadius: borderRadius.lg,
-    borderWidth: 2,
-    minWidth: 80,
-    elevation: 2,
+    marginRight: spacing.sm,
+    borderRadius: borderRadius.round,
+    borderWidth: 1,
+    elevation: 1,
   },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+  chipContent: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: spacing.xs,
   },
   categoryName: {
     fontSize: typography.caption.fontSize,
+    fontWeight: '500',
+    marginLeft: spacing.xs,
+    marginRight: spacing.xs,
+  },
+  countBadge: {
+    paddingHorizontal: spacing.xs,
+    paddingVertical: 2,
+    borderRadius: borderRadius.sm,
+    minWidth: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  countText: {
+    fontSize: typography.captionSmall.fontSize,
     fontWeight: '600',
-    textAlign: 'center',
   },
 });

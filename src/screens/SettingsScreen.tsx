@@ -159,7 +159,6 @@ export const SettingsScreen: React.FC = () => {
       {/* Custom App Bar */}
       <CustomAppBar
         screenName="Settings"
-        favoritesCount={0}
         onFavoritesPress={() => console.log('Favorites pressed')}
         onNotificationPress={() => console.log('Notifications pressed')}
       />

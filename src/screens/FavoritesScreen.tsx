@@ -150,7 +150,6 @@ export const FavoritesScreen: React.FC = () => {
       {/* Custom App Bar */}
       <CustomAppBar
         screenName="Favorites"
-        favoritesCount={favorites.length}
         onFavoritesPress={() => navigation.navigate('List')}
         onNotificationPress={() => console.log('Notifications pressed')}
       />
@@ -236,7 +235,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
     borderBottomColor: 'rgba(0, 0, 0, 0.1)',
   },
   favoritesCount: {

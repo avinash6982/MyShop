@@ -41,6 +41,7 @@ export const StackNavigator: React.FC = () => {
         component={DetailsScreen}
         options={({ route }) => ({
           title: 'Product Details',
+          headerShown: false,
         })}
       />
     </Stack.Navigator>

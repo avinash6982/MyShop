@@ -10,10 +10,9 @@ import {
   SafeAreaView,
   StatusBar,
 } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
+import { RootStackParamList } from '../types/Navigation';
 import { 
-  ArrowLeftIcon,
-  ShareIcon,
   HeartIcon,
   StarIcon,
   TruckIcon,
@@ -21,7 +20,6 @@ import {
   ArrowPathIcon,
   ShoppingBagIcon
 } from 'react-native-heroicons/outline';
-import { HeartIcon as HeartSolidIcon } from 'react-native-heroicons/solid';
 import { useTheme } from '../hooks';
 import { useLanguage } from '../hooks';
 import { useFavorites } from '../hooks/useFavorites';
@@ -30,12 +28,16 @@ import { colors, spacing, borderRadius, typography, shadows } from '../styles';
 import { formatPrice, truncateText } from '../utils/helpers';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
+import { CustomAppBar } from '../components/CustomAppBar';
+import { getProductById } from '../utils/api';
 
 const { width: screenWidth } = Dimensions.get('window');
 const isMobile = screenWidth < 768;
 
+type DetailsScreenRouteProp = RouteProp<RootStackParamList, 'ProductDetails'>;
+
 export const DetailsScreen: React.FC = () => {
-  const route = useRoute();
+  const route = useRoute<DetailsScreenRouteProp>();
   const navigation = useNavigation();
   const { colors: themeColors, isDark } = useTheme();
   const { isRTL } = useLanguage();
@@ -52,7 +54,7 @@ export const DetailsScreen: React.FC = () => {
   } = useFavorites();
 
   // Get product ID from route params
-  const productId = (route.params as any)?.productId;
+  const productId = route.params.productId;
 
   // Load product data
   useEffect(() => {
@@ -61,10 +63,8 @@ export const DetailsScreen: React.FC = () => {
         setLoading(true);
         setError(null);
 
-        // For now, we'll use the mock data
-        // In a real app, this would be an API call
-        const mockProducts = require('../assets/sample.json');
-        const foundProduct = mockProducts.find((p: Product) => p.id === productId);
+        // Use the API utility to fetch product by ID
+        const foundProduct = await getProductById(productId);
 
         if (foundProduct) {
           setProduct(foundProduct);
@@ -153,66 +153,20 @@ export const DetailsScreen: React.FC = () => {
     <SafeAreaView style={[
       styles.container,
       { backgroundColor: themeColors.background }
-    ]}>
+    ]}> 
       
-      {/* Header */}
-      <View style={[
-        styles.header,
-        {
-          backgroundColor: themeColors.surface,
-          borderBottomColor: themeColors.border,
-          shadowColor: themeColors.shadow,
-        },
-        isDark ? shadows.dark.small : shadows.light.small,
-      ]}>
-        <TouchableOpacity
-          style={[
-            styles.backButton,
-            { backgroundColor: themeColors.surface }
-          ]}
-          onPress={handleBack}
-          accessible={true}
-          accessibilityLabel="Go back"
-          accessibilityRole="button"
-          testID="back-button"
-        >
-          <ArrowLeftIcon size={24} color={themeColors.text} />
-        </TouchableOpacity>
-        
-        <View style={styles.headerActions}>
-          <TouchableOpacity
-            style={[
-              styles.headerButton,
-              { backgroundColor: themeColors.surface }
-            ]}
-            onPress={handleShare}
-            accessible={true}
-            accessibilityLabel="Share product"
-            accessibilityRole="button"
-            testID="share-button"
-          >
-            <ShareIcon size={20} color={themeColors.textSecondary} />
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={[
-              styles.headerButton,
-              { backgroundColor: themeColors.surface }
-            ]}
-            onPress={handleFavoriteToggle}
-            accessible={true}
-            accessibilityLabel={isProductFavorited ? 'Remove from favorites' : 'Add to favorites'}
-            accessibilityRole="button"
-            testID="details-favorite-button"
-          >
-            {isProductFavorited ? (
-              <HeartSolidIcon size={20} color={themeColors.error} />
-            ) : (
-              <HeartIcon size={20} color={themeColors.textSecondary} />
-            )}
-          </TouchableOpacity>
-        </View>
-      </View>
+      {/* Custom App Bar */}
+      <CustomAppBar
+        screenName="ProductDetails"
+        favoritesCount={favorites.length}
+        showBackButton={true}
+        onBackPress={handleBack}
+        customTitle={truncateText(product.name, 20)}
+        showShareButton={true}
+        onSharePress={handleShare}
+        isProductFavorited={isProductFavorited}
+        onProductFavoriteToggle={handleFavoriteToggle}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -382,36 +336,6 @@ export const DetailsScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    borderBottomWidth: 1,
-    elevation: 2,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 2,
-  },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  headerButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: spacing.sm,
-    elevation: 2,
   },
   scrollView: {
     flex: 1,
